@@ -47,6 +47,7 @@
 body {
   overscroll-behavior-y: none;
   overflow-y: auto;
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 html.theme-transitioning *,
@@ -360,6 +361,15 @@ html.theme-transitioning *::after {
 }
 
 /* ── Driver.js App Tour Styling (Matches Playlist Predator UI) ─────────── */
+
+:root {
+  --driver-popover-font-family: var(--font-jetbrains-mono), monospace;
+}
+
+.driver-popover,
+.driver-popover * {
+  font-family: var(--font-jetbrains-mono), monospace !important;
+}
 
 .driver-popover.pp-tour-popover {
   background-color: hsl(var(--popover)) !important;

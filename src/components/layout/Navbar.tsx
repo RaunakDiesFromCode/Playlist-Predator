@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useCallback, memo, useState } from "react";
 
 import {
@@ -43,18 +43,13 @@ type NavbarProps = {
 
 const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
     const router = useRouter();
-    const pathname = usePathname();
     const { canAccess: showAdminLink } = useAdminAccess();
     const [menuOpen, setMenuOpen] = useState(false);
 
     const handleStartTour = useCallback(() => {
         setMenuOpen(false);
-        if (pathname === "/") {
-            window.dispatchEvent(new CustomEvent("start-app-tour"));
-        } else {
-            router.push("/?tour=true");
-        }
-    }, [pathname, router]);
+        window.dispatchEvent(new CustomEvent("start-app-tour"));
+    }, []);
 
     // Stable reference prevents child re-renders on parent updates
     const handleLogout = useCallback(async () => {

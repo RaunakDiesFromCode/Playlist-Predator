@@ -193,7 +193,7 @@ export default function ComparisonClient({
 
     return (
         <main className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 md:px-6">
-            <Card>
+            <Card id="tour-compare-card">
                 <CardHeader>
                     <CardTitle className="text-xl">
                         Compare playlists side by side
@@ -206,7 +206,7 @@ export default function ComparisonClient({
                 </CardHeader>
                 <CardContent>
                     <form onSubmit={handleSubmit} className="space-y-4">
-                        <div className="grid gap-3 md:grid-cols-2">
+                        <div id="tour-compare-inputs" className="grid gap-3 md:grid-cols-2">
                             {rows.map((row, index) => (
                                 <div key={row.id} className="space-y-2">
                                     <Label
@@ -249,6 +249,7 @@ export default function ComparisonClient({
 
                         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                             <Button
+                                id="tour-compare-add-btn"
                                 type="button"
                                 variant="outline"
                                 onClick={addRow}
@@ -260,6 +261,7 @@ export default function ComparisonClient({
                             </Button>
 
                             <Button
+                                id="tour-compare-submit-btn"
                                 type="submit"
                                 disabled={loading || filledRows.length < 2}
                                 className="w-full gap-2 sm:w-auto"

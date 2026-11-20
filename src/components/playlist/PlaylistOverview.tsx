@@ -359,7 +359,7 @@ const PlaylistOverview = ({
     }
 
     return (
-        <Card className="h-full flex flex-col justify-center border-none md:border mb-5">
+        <Card id="tour-playlist-overview" className="h-full flex flex-col justify-center border-none md:border mb-5">
             <CardHeader className="pt-2">
                 <CardTitle className="text-lg flex flex-wrap items-center justify-between gap-3 ">
                     Reality Check
@@ -497,7 +497,7 @@ const PlaylistOverview = ({
 
                 {/* ================= SPEED OPTIONS ================= */}
 
-                <div className="space-y-3">
+                <div id="tour-playlist-speeds" className="space-y-3">
                     <p className="text-sm font-medium">
                         Select your preferred speed{" "}
                         <span className="text-xs text-muted-foreground">

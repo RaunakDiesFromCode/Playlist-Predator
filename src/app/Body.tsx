@@ -70,8 +70,8 @@ export default function Body({ children }: { children: React.ReactNode }) {
         <body
             className={
                 isHome
-                    ? "bg-background overflow-x-hidden overflow-y-auto md:overflow-y-hidden"
-                    : "bg-background overflow-x-hidden overflow-y-auto"
+                    ? "bg-background overflow-x-hidden overflow-y-auto md:overflow-y-hidden font-sans font-mono"
+                    : "bg-background overflow-x-hidden overflow-y-auto font-sans font-mono"
             }
         >
             <DomainRedirectBanner />

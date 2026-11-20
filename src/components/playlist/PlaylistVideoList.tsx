@@ -343,19 +343,23 @@ const PlaylistVideoList = ({
             </div>
 
             <div className="relative z-10 mt-2 flex-1 space-y-2 px-1">
-                {filteredVideos.map((video) => (
-                    <PlaylistVideoCard
+                {filteredVideos.map((video, index) => (
+                    <div
                         key={video.videoId}
-                        id={`video-card-${video.videoId}`}
-                        video={video}
-                        progressEntry={progress[video.videoId]}
-                        onStatusChange={onStatusChange}
-                        onVideoClick={onVideoClick}
-                        serialNumber={video.position}
-                        completedCrew={videoCompletions?.[video.videoId]}
-                        currentUserId={currentUserId}
-                        isMobile={isMobile}
-                    />
+                        id={index === 0 ? "tour-first-video-card" : undefined}
+                    >
+                        <PlaylistVideoCard
+                            id={`video-card-${video.videoId}`}
+                            video={video}
+                            progressEntry={progress[video.videoId]}
+                            onStatusChange={onStatusChange}
+                            onVideoClick={onVideoClick}
+                            serialNumber={video.position}
+                            completedCrew={videoCompletions?.[video.videoId]}
+                            currentUserId={currentUserId}
+                            isMobile={isMobile}
+                        />
+                    </div>
                 ))}
 
                 {filteredVideos.length === 0 && (
@@ -370,6 +374,7 @@ const PlaylistVideoList = ({
                     <div className="relative flex-1 lg:flex-2">
                         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                         <Input
+                            id="tour-video-search"
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder="Search by number, title, or channel"
@@ -384,7 +389,7 @@ const PlaylistVideoList = ({
                                 setFilterStatus(value as "ALL" | VideoStatus)
                             }
                         >
-                            <SelectTrigger className="h-9 text-xs">
+                            <SelectTrigger id="tour-video-filter" className="h-9 text-xs">
                                 <div className="flex items-center gap-2 min-w-0">
                                     <Filter className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                                     <SelectValue placeholder="Filter" />
