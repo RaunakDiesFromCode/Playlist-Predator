@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useCallback, memo, useState } from "react";
 
 import {
     BarChart3,
+    Compass,
     Home,
     LogOut,
     Scale,
@@ -42,8 +43,18 @@ type NavbarProps = {
 
 const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
     const router = useRouter();
+    const pathname = usePathname();
     const { canAccess: showAdminLink } = useAdminAccess();
     const [menuOpen, setMenuOpen] = useState(false);
+
+    const handleStartTour = useCallback(() => {
+        setMenuOpen(false);
+        if (pathname === "/") {
+            window.dispatchEvent(new CustomEvent("start-app-tour"));
+        } else {
+            router.push("/?tour=true");
+        }
+    }, [pathname, router]);
 
     // Stable reference prevents child re-renders on parent updates
     const handleLogout = useCallback(async () => {
@@ -68,6 +79,7 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
                 </a>
                 <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                     <Button
+                        id="tour-sidebar-toggle"
                         variant="ghost"
                         size="icon"
                         onClick={toggleSidebar}
@@ -78,6 +90,7 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
                     </Button>
 
                     <Link
+                        id="tour-brand"
                         href="/"
                         className="flex items-center gap-2 font-semibold text-sm sm:text-base md:text-lg truncate"
                     >
@@ -103,6 +116,7 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
                                         <TooltipTrigger asChild>
                                             <DropdownMenuTrigger asChild>
                                                 <Button
+                                                    id="tour-profile-menu"
                                                     variant="ghost"
                                                     className="h-10 max-w-[120px] sm:max-w-[220px] justify-start gap-1 px-2 sm:px-3"
                                                     aria-label="Open profile menu"
@@ -165,6 +179,14 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
                                         <ThemeToggle />
                                     </DropdownMenuItem>
 
+                                    <DropdownMenuItem
+                                        onClick={handleStartTour}
+                                        className="cursor-pointer"
+                                    >
+                                        <Compass className="h-4 w-4" aria-hidden="true" />
+                                        App Tour
+                                    </DropdownMenuItem>
+
                                     {showAdminLink && (
                                         <DropdownMenuItem asChild>
                                             <Link href="/admin">
@@ -186,7 +208,17 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
                                 </DropdownMenuContent>
                             </DropdownMenu>
                         ) : (
-                            <div className="flex items-center gap-1.5 sm:gap-2">
+                            <div id="tour-profile-menu" className="flex items-center gap-1.5 sm:gap-2">
+                                <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    onClick={handleStartTour}
+                                    aria-label="Start application tour"
+                                    title="Start application tour"
+                                    className="h-9 w-9 text-muted-foreground hover:text-foreground"
+                                >
+                                    <Compass className="h-4 w-4" />
+                                </Button>
                                 <ThemeToggle variant="button" className="h-9 w-9 text-muted-foreground hover:text-foreground" />
                                 <Button asChild variant="outline" size="sm" className="h-9 px-3">
                                     <Link href="/login">Login</Link>

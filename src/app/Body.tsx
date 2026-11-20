@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Toaster } from "sonner";
 import DomainRedirectBanner from "@/components/DomainRedirectBanner";
+import AppTour from "@/components/AppTour";
 import { isAnniversaryActive } from "@/lib/time/anniversary";
 
 export default function Body({ children }: { children: React.ReactNode }) {
@@ -104,6 +105,7 @@ export default function Body({ children }: { children: React.ReactNode }) {
                         </div>
                     </div>
                 </div>
+                <AppTour />
             </ThemeProvider>
             <Toaster position="bottom-right" data-sonner-toaster />
         </body>

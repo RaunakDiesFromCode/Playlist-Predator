@@ -369,6 +369,7 @@ export default function Sidebar({
     return (
         <>
             <aside
+                id="tour-sidebar"
                 className={cn(
                     "hidden md:flex md:sticky md:top-0 md:h-screen md:shrink-0 flex-col overflow-hidden border-r border-border bg-background/95 backdrop-blur transition-[width] duration-200 ease-out",
                     collapsed ? "w-16" : "w-72",

@@ -191,6 +191,7 @@ export default function HomeClient() {
                 </h1>
 
                 <form
+                    id="tour-playlist-form"
                     onSubmit={handleSubmit}
                     className="flex w-full items-center justify-center gap-2 rounded-none border p-1"
                 >
@@ -269,6 +270,7 @@ export default function HomeClient() {
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <Button
+                                    id="tour-compare-btn"
                                     asChild
                                     variant="ghost"
                                     className="gap-2"
