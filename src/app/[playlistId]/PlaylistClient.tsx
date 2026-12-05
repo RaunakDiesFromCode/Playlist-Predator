@@ -25,10 +25,13 @@ import {
     DrawerTrigger,
 } from "@/components/ui/drawer";
 import {
+    LogIn,
     Sparkles,
     ScanSearch,
     Users,
 } from "lucide-react";
+import PredAI from "@/components/predai/PredAI";
+import type { PredAIProgressUpdate } from "@/types/predai";
 import PlaylistFriendsTab from "@/components/playlist/PlaylistFriendsTab";
 import { LobbyInfo } from "@/types/friends";
 import Link from "next/link";
@@ -586,6 +589,23 @@ export default function PlaylistClient({
         setActiveVideo(null);
     }, []);
 
+    const handlePredAIProgressUpdated = useCallback(
+        (updates: PredAIProgressUpdate[]) => {
+            setProgress((prev) => {
+                const next = { ...prev };
+                const now = new Date().toISOString();
+                for (const item of updates) {
+                    next[item.videoId] = {
+                        status: item.status,
+                        updatedAt: now,
+                    };
+                }
+                return next;
+            });
+        },
+        [],
+    );
+
     if (loading) return <PlaylistPageSkeleton />;
     if (error) {
         return (
@@ -690,15 +710,32 @@ export default function PlaylistClient({
                 style={{ display: activeTab === "PredAI" ? "flex" : "none" }}
                 className="h-full flex-1 flex-col overflow-hidden"
             >
-                <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-none border border-border bg-muted">
-                        <Sparkles className="h-6 w-6 text-muted-foreground" />
+                {user ? (
+                    <PredAI
+                        playlistId={playlistId}
+                        initialData={initialData}
+                        onProgressUpdated={handlePredAIProgressUpdated}
+                    />
+                ) : (
+                    <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+                        <LogIn className="h-10 w-10 text-muted-foreground" />
+                        <h2 className="text-lg font-semibold">
+                            Sign in to use PredAI
+                        </h2>
+                        <p className="max-w-xs text-sm text-muted-foreground">
+                            PredAI is available exclusively to signed-in users.
+                            Please sign in to access your personalized study
+                            assistant.
+                        </p>
+                        <Link
+                            href="/login"
+                            className="mt-2 inline-flex items-center gap-2 rounded-none bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+                        >
+                            <LogIn className="h-4 w-4" />
+                            Sign In
+                        </Link>
                     </div>
-                    <h2 className="text-lg font-semibold">PredAI</h2>
-                    <p className="max-w-xs text-sm text-muted-foreground">
-                        PredAI is being rebuilt with LangGraph.
-                    </p>
-                </div>
+                )}
             </div>
 
             <div
