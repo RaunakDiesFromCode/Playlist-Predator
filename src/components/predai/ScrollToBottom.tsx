@@ -18,7 +18,7 @@ function ScrollToBottomComponent({ onClick, visible }: ScrollToBottomProps) {
                 size="icon"
                 variant="outline"
                 onClick={onClick}
-                className="h-8 w-8 rounded-full border-border bg-background shadow-md transition-all hover:bg-accent"
+                className="h-8 w-8 rounded-none border-border bg-background shadow-sm transition-colors hover:bg-accent"
                 aria-label="Scroll to bottom"
             >
                 <ChevronDown className="h-4 w-4" />

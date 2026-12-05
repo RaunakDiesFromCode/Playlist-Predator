@@ -323,7 +323,7 @@ const PlaylistVideoList = ({
                                 {playlist?.title}
                             </Link>
                         </h2>
-                        <div className="text-sm text-muted-foreground md:text-lg flex gap-1 items-center">
+                        <div className="text-sm text-muted-foreground md:text-lg flex flex-wrap gap-1.5 items-center">
                             {playlist?.channelTitle}
                             {isMounted && streakInfo.streakDay ? (
                                 <Badge
@@ -363,13 +363,27 @@ const PlaylistVideoList = ({
                 ))}
 
                 {filteredVideos.length === 0 && (
-                    <div className="pt-20 p-6 text-center text-sm text-muted-foreground">
-                        No videos match your search or filter.
+                    <div className="pt-16 p-6 text-center space-y-3">
+                        <p className="text-sm text-muted-foreground">
+                            No videos match your search or filter.
+                        </p>
+                        {(query || filterStatus !== "ALL") && (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setQuery("");
+                                    setFilterStatus("ALL");
+                                }}
+                                className="inline-flex items-center border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition-colors"
+                            >
+                                Reset filters
+                            </button>
+                        )}
                     </div>
                 )}
             </div>
 
-            <div className="sticky bottom-0 z-20 mt-auto border-t border-border/60 bg-background/95 px-3 py-3 backdrop-blur">
+            <div className="sticky bottom-0 z-20 mt-auto border-t border-border bg-background px-3 py-3">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
                     <div className="relative flex-1 lg:flex-2">
                         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />

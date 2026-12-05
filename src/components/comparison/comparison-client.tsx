@@ -48,9 +48,15 @@ const toneClasses: Record<HighlightTone, string> = {
     rose: "border-rose-500/20 bg-rose-500/5",
 };
 
-function createRow(): InputRow {
+let nextRowCounter = 100;
+
+function createRow(index?: number): InputRow {
+    const suffix =
+        typeof index === "number"
+            ? String(index + 1)
+            : String(++nextRowCounter);
     return {
-        id: `playlist-${Math.random().toString(36).slice(2, 10)}`,
+        id: `playlist-${suffix}`,
         value: "",
     };
 }
@@ -64,7 +70,7 @@ function buildInitialRows(initialInputs?: string[]): InputRow[] {
         }));
 
     while (rows.length < 2) {
-        rows.push(createRow());
+        rows.push(createRow(rows.length));
     }
 
     return rows;

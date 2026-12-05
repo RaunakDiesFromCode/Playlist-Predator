@@ -75,20 +75,24 @@ function backendToUI(status: VideoStatus): UIStatus {
 
 const STATUS_STYLES: Record<UIStatus, { trigger: string; item: string }> = {
     DONE: {
-        trigger: "bg-green-500/15 text-green-600 border-green-500/30",
-        item: "text-green-600 focus:bg-green-500/15",
+        trigger:
+            "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30",
+        item: "text-emerald-700 dark:text-emerald-400 focus:bg-emerald-500/15",
     },
     STUDY: {
-        trigger: "bg-blue-500/15 text-blue-600 border-blue-500/30",
-        item: "text-blue-600 focus:bg-blue-500/15",
+        trigger:
+            "bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-500/30",
+        item: "text-blue-700 dark:text-blue-400 focus:bg-blue-500/15",
     },
     REWATCH: {
-        trigger: "bg-yellow-500/15 text-yellow-600 border-yellow-500/30",
-        item: "text-yellow-600 focus:bg-yellow-500/15",
+        trigger:
+            "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30",
+        item: "text-amber-700 dark:text-amber-400 focus:bg-amber-500/15",
     },
     SKIP: {
-        trigger: "bg-red-500/15 text-red-600 border-red-500/30",
-        item: "text-red-600 focus:bg-red-500/15",
+        trigger:
+            "bg-red-500/15 text-red-700 dark:text-red-400 border-red-500/30",
+        item: "text-red-700 dark:text-red-400 focus:bg-red-500/15",
     },
 };
 
@@ -161,16 +165,18 @@ const PlaylistVideoCardInner = ({
         onVideoClick?.(video);
     }, [onVideoClick, video]);
 
+    const isDimmed =
+        currentStatus === "DONE" ||
+        currentStatus === "SKIP" ||
+        currentStatus === "REWATCH";
+
     return (
         <Card
             id={id}
-            className={`group flex flex-col gap-3 p-3 transition-colors backdrop-blur-sm md:flex-row md:items-center ${
-                currentStatus === "DONE" ||
-                currentStatus === "SKIP" ||
-                currentStatus === "REWATCH"
-                    ? "opacity-60 hover:opacity-100"
-                    : ""
-            }`}
+            className={cn(
+                "group flex flex-col gap-3 p-3 shadow-none transition-colors md:flex-row md:items-center",
+                isDimmed ? "bg-muted/25" : "bg-card",
+            )}
         >
             <div className="flex w-full items-start gap-3 min-w-0 md:flex-1 md:items-center">
                 {/* Left pane: Thumbnail + Crew's pfp */}
@@ -187,7 +193,10 @@ const PlaylistVideoCardInner = ({
                             fill
                             sizes="(max-width: 768px) 96px, 120px"
                             unoptimized
-                            className="object-cover"
+                            className={cn(
+                                "object-cover transition-opacity",
+                                isDimmed && "opacity-70 group-hover:opacity-100",
+                            )}
                         />
                         <span className="absolute bottom-1 left-1 rounded-none bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-white">
                             {serialNumber}
@@ -410,10 +419,10 @@ const PlaylistVideoCardInner = ({
                     </a>
                 </Button>
 
-                {/* Status Select */}
+                {/* Select */}
                 <Select value={uiValue} onValueChange={handleValueChange}>
                     <SelectTrigger
-                        className={`h-8 w-full border text-xs font-bold md:w-30 ${STATUS_STYLES[uiValue].trigger}`}
+                        className={`h-9 md:h-8 w-full border text-xs font-bold md:w-30 ${STATUS_STYLES[uiValue].trigger}`}
                     >
                         <SelectValue />
                     </SelectTrigger>

@@ -591,58 +591,93 @@ export default function PlaylistClient({
     }, []);
 
     if (loading) return <PlaylistPageSkeleton />;
-    if (error) return <p className="p-8 text-red-500">{error}</p>;
+    if (error) {
+        return (
+            <div className="flex flex-1 items-center justify-center p-4">
+                <div className="w-full max-w-md border border-border bg-card p-6 text-center space-y-4">
+                    <div className="space-y-1.5">
+                        <h1 className="text-lg font-semibold">
+                            Unable to load playlist
+                        </h1>
+                        <p className="text-sm text-destructive">{error}</p>
+                    </div>
+                    <Link
+                        href="/"
+                        className="inline-flex h-9 items-center justify-center border border-border bg-background px-4 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors"
+                    >
+                        Back to Home
+                    </Link>
+                </div>
+            </div>
+        );
+    }
     if (!summary || !playlist) return null;
 
     const RightPannel = (
         <div className="rounded-none border border-border h-full flex flex-col min-w-0 overflow-hidden">
             {/* Tab bar */}
-            <div className="w-full sticky top-0 z-10 bg-background flex items-center overflow-x-auto scrollbar-none rounded-none border-b border-border">
+            <div
+                role="tablist"
+                aria-label="Playlist workspace panels"
+                className="w-full sticky top-0 z-10 bg-background flex items-center overflow-x-auto scrollbar-none rounded-none border-b border-border"
+            >
                 <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === "overview"}
                     onClick={() => setActiveTab("overview")}
-                    className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-none px-2 xl:px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
+                    className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-none px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
                         activeTab === "overview"
-                            ? "bg-primary text-primary-foreground shadow"
-                            : "text-muted-foreground hover:text-foreground"
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                     }`}
                 >
-                    <span className="flex items-center gap-1">
+                    <span className="flex items-center gap-1.5">
                         Overview <ScanSearch size={15} />
                     </span>
                 </button>
                 <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === "PredAI"}
                     onClick={() => setActiveTab("PredAI")}
-                    className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-none px-2 xl:px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
+                    className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-none px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
                         activeTab === "PredAI"
-                            ? "bg-primary text-primary-foreground shadow"
-                            : "text-muted-foreground hover:text-foreground"
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                     }`}
                 >
-                    <span className="flex items-center gap-1">
+                    <span className="flex items-center gap-1.5">
                         PredAI <Sparkles size={15} />
                     </span>
                 </button>
                 <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === "Notes"}
                     onClick={() => setActiveTab("Notes")}
-                    className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-none px-2 xl:px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
+                    className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-none px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
                         activeTab === "Notes"
-                            ? "bg-primary text-primary-foreground shadow"
-                            : "text-muted-foreground hover:text-foreground"
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                     }`}
                 >
-                    <span className="flex items-center gap-1">
+                    <span className="flex items-center gap-1.5">
                         Notes <NotebookPen size={15} />
                     </span>
                 </button>
                 <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === "Crew"}
                     onClick={() => setActiveTab("Crew")}
-                    className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-none px-2 xl:px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
+                    className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-none px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
                         activeTab === "Crew"
-                            ? "bg-primary text-primary-foreground shadow"
-                            : "text-muted-foreground hover:text-foreground"
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                     }`}
                 >
-                    <span className="flex items-center gap-1">
+                    <span className="flex items-center gap-1.5">
                         Crew <Users size={15} />
                     </span>
                 </button>
@@ -749,10 +784,10 @@ export default function PlaylistClient({
 
     if (!isMobileEffective) {
         return (
-            <div>
+            <div className="flex h-[calc(100dvh-57px)] flex-col overflow-hidden">
                 <Player video={activeVideo} videos={videos} onClose={handleClosePlayer} onNavigate={setActiveVideo} />
 
-                <div className="relative flex gap-2 p-2">
+                <div className="relative flex flex-1 min-h-0 gap-2 p-2 overflow-hidden">
                     {showConfetti ? (
                         <Confetti
                             width={viewport.width}
@@ -764,7 +799,7 @@ export default function PlaylistClient({
                         />
                     ) : null}
 
-                    <div className="flex-1 min-w-0 h-[calc(100dvh-4.3em)] overflow-hidden">
+                    <div className="flex-1 min-w-0 h-full overflow-hidden">
                         <PlaylistVideoList
                             playlistId={playlistId}
                             videos={videos}
@@ -779,7 +814,7 @@ export default function PlaylistClient({
                         />
                     </div>
 
-                    <div className="flex-1 min-w-0 h-[calc(100dvh-4.3em)] overflow-y-auto overflow-x-hidden">
+                    <div className="flex-1 min-w-0 h-full overflow-y-auto overflow-x-hidden">
                         {RightPannel}
                     </div>
                 </div>
@@ -820,16 +855,16 @@ export default function PlaylistClient({
             </div>
 
             <Drawer>
-                <DrawerTrigger className="w-full rounded-none bg-primary text-primary-foreground py-3 font-medium">
+                <DrawerTrigger className="w-full min-h-11 rounded-none bg-primary text-primary-foreground py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-sm font-medium transition-colors hover:bg-primary/90">
                     View Playlist Analysis
                 </DrawerTrigger>
 
-                <DrawerContent className="max-h-[85dvh]">
-                    <DrawerHeader>
+                <DrawerContent className="max-h-[85dvh] rounded-none">
+                    <DrawerHeader className="pb-2">
                         <DrawerTitle>Playlist Analysis</DrawerTitle>
                     </DrawerHeader>
 
-                    <div className="md:px-4 px-2 pb-6 overflow-y-auto">
+                    <div className="md:px-4 px-2 pb-6 h-[72dvh] overflow-hidden">
                         {RightPannel}
                     </div>
                 </DrawerContent>

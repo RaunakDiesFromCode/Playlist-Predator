@@ -359,8 +359,8 @@ const PlaylistOverview = ({
     }
 
     return (
-        <Card id="tour-playlist-overview" className="h-full flex flex-col justify-center border-none md:border mb-5">
-            <CardHeader className="pt-2">
+        <Card id="tour-playlist-overview" className="h-full flex flex-col justify-center border-none md:border shadow-none">
+            <CardHeader className="pt-4">
                 <CardTitle className="text-lg flex flex-wrap items-center justify-between gap-3 ">
                     Reality Check
                     <div className="flex items-center gap-2">
@@ -446,16 +446,16 @@ const PlaylistOverview = ({
                     </div>
 
                     <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
-                        <Badge className="whitespace-nowrap bg-green-500/80 text-white">
+                        <Badge className="whitespace-nowrap border-emerald-500/30 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 shadow-none">
                             DONE ({doneVideos})
                         </Badge>
-                        <Badge className="whitespace-nowrap bg-yellow-500/80 text-yellow-950">
+                        <Badge className="whitespace-nowrap border-amber-500/30 bg-amber-500/15 text-amber-700 dark:text-amber-400 shadow-none">
                             Rewatch ({rewatchVideos})
                         </Badge>
-                        <Badge className="whitespace-nowrap bg-red-500/80 text-white">
+                        <Badge className="whitespace-nowrap border-red-500/30 bg-red-500/15 text-red-700 dark:text-red-400 shadow-none">
                             Skipped ({skippedVideos})
                         </Badge>
-                        <Badge className="whitespace-nowrap bg-muted text-muted-foreground">
+                        <Badge className="whitespace-nowrap border-border bg-muted text-muted-foreground shadow-none">
                             Remaining ({untouchedVideos})
                         </Badge>
                     </div>
@@ -463,18 +463,20 @@ const PlaylistOverview = ({
 
                 {/* ================= TIME SUMMARY ================= */}
 
-                <div className="w-full flex flex-col sm:flex-row gap-4 text-sm">
-                    <div className="w-full">
-                        <p className="text-muted-foreground">Total length</p>
-                        <p className="font-medium">{totalDuration}</p>
+                <div className="w-full grid grid-cols-2 items-center gap-4 sm:flex sm:flex-row text-sm">
+                    <div className="space-y-2 sm:space-y-0 sm:flex sm:flex-1 sm:gap-4">
+                        <div className="sm:flex-1">
+                            <p className="text-muted-foreground">Total length</p>
+                            <p className="font-medium">{totalDuration}</p>
+                        </div>
+
+                        <div className="sm:flex-1">
+                            <p className="text-muted-foreground">Still left</p>
+                            <p className="font-medium">{remainingDuration}</p>
+                        </div>
                     </div>
 
-                    <div className="w-full">
-                        <p className="text-muted-foreground">Still left</p>
-                        <p className="font-medium">{remainingDuration}</p>
-                    </div>
-
-                    <div className="w-full flex items-center md:justify-end gap-2">
+                    <div className="flex items-center justify-end gap-2 sm:flex-1">
                         <div>
                             <p className="text-muted-foreground leading-4">
                                 You have
@@ -563,8 +565,8 @@ const PlaylistOverview = ({
                                         !isMounted
                                             ? "text-muted-foreground"
                                             : canFinishToday
-                                              ? "text-green-600"
-                                              : "text-red-600",
+                                              ? "text-emerald-600 dark:text-emerald-400"
+                                              : "text-red-600 dark:text-red-400",
                                     )}
                                 >
                                     {!isMounted
@@ -580,7 +582,7 @@ const PlaylistOverview = ({
                                 </p>
                             </div>
 
-                            <div className="grid grid-cols-[1fr,1.1fr] gap-3 items-stretch">
+                            <div className="grid grid-cols-[1fr_1.1fr] gap-3 items-stretch">
                                 <div className="flex min-w-0 flex-col gap-3">
                                     <div className="rounded-none border px-3 py-2.5">
                                         <p className="text-xs text-muted-foreground">
@@ -671,8 +673,8 @@ const PlaylistOverview = ({
                                             !isMounted
                                                 ? "text-muted-foreground"
                                                 : canFinishToday
-                                                  ? "text-green-600"
-                                                  : "text-red-600",
+                                                  ? "text-emerald-600 dark:text-emerald-400"
+                                                  : "text-red-600 dark:text-red-400",
                                         )}
                                     >
                                         {!isMounted
