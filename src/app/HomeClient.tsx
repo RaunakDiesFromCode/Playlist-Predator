@@ -46,6 +46,7 @@ function pickGreeting() {
 
 export default function HomeClient() {
     const [input, setInput] = useState("");
+    const [inputError, setInputError] = useState<string | null>(null);
     const [greetingBase, setGreetingBase] = useState(GREETINGS[0]);
     const [isAnniversary, setIsAnniversary] = useState(isAnniversaryActive);
     const [anniversaryMsg, setAnniversaryMsg] = useState(getAnniversaryMessage);
@@ -171,10 +172,20 @@ export default function HomeClient() {
 
     function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
-        const id = parseYouTubeInput(input)?.id;
+        const trimmed = input.trim();
+        if (!trimmed) {
+            setInputError("Paste a YouTube playlist or video link first.");
+            return;
+        }
 
-        if (!id) return;
+        const id = parseYouTubeInput(trimmed)?.id;
 
+        if (!id) {
+            setInputError("That doesn't look like a valid YouTube playlist or video link.");
+            return;
+        }
+
+        setInputError(null);
         router.push(`/${id}`);
     }
 
@@ -190,28 +201,46 @@ export default function HomeClient() {
                     {greeting}
                 </h1>
 
-                <form
-                    onSubmit={handleSubmit}
-                    className="flex w-full items-center justify-center gap-2 rounded-none border p-1"
-                >
-                    <Label htmlFor="home-playlist-input" className="sr-only">
-                        YouTube playlist or video link
-                    </Label>
-                    <Input
-                        id="home-playlist-input"
-                        value={input}
-                        onChange={(e) => setInput(e.target.value)}
-                        placeholder="Paste YouTube playlist or video link"
-                        className="min-w-0 border-none outline-none focus:ring-0"
-                    />
-                    <Button
-                        size="icon"
-                        aria-label="Analyze playlist or video"
-                        className="shrink-0"
+                <div className="space-y-1.5">
+                    <form
+                        id="tour-playlist-form"
+                        onSubmit={handleSubmit}
+                        className={`flex w-full items-center justify-center gap-2 rounded-none border p-1 transition-colors focus-within:ring-1 ${
+                            inputError
+                                ? "border-destructive focus-within:ring-destructive"
+                                : "border-border focus-within:border-ring focus-within:ring-ring"
+                        }`}
                     >
-                        <ArrowRight />
-                    </Button>
-                </form>
+                        <Label htmlFor="home-playlist-input" className="sr-only">
+                            YouTube playlist or video link
+                        </Label>
+                        <Input
+                            id="home-playlist-input"
+                            value={input}
+                            onChange={(e) => {
+                                setInput(e.target.value);
+                                if (inputError) setInputError(null);
+                            }}
+                            aria-invalid={Boolean(inputError)}
+                            aria-describedby={inputError ? "home-playlist-error" : undefined}
+                            placeholder="Paste YouTube playlist or video link"
+                            className="min-w-0 border-none shadow-none outline-none focus-visible:ring-0"
+                        />
+                        <Button
+                            type="submit"
+                            size="icon"
+                            aria-label="Analyze playlist or video"
+                            className="shrink-0"
+                        >
+                            <ArrowRight />
+                        </Button>
+                    </form>
+                    {inputError && (
+                        <p id="home-playlist-error" role="alert" className="text-xs text-destructive">
+                            {inputError}
+                        </p>
+                    )}
+                </div>
 
                 {recentPlaylists.length > 0 && (
                     <div className="w-full space-y-2 mt-4">
@@ -254,7 +283,7 @@ export default function HomeClient() {
                                                 ),
                                             );
                                         }}
-                                        className="shrink-0 p-1 text-muted-foreground/50 opacity-0 transition-opacity hover:text-foreground group-hover:opacity-100 focus:opacity-100"
+                                        className="shrink-0 p-1 text-muted-foreground opacity-100 md:opacity-0 transition-opacity hover:text-foreground md:group-hover:opacity-100 focus-visible:opacity-100"
                                     >
                                         <X className="h-3.5 w-3.5" />
                                     </button>
@@ -269,6 +298,7 @@ export default function HomeClient() {
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <Button
+                                    id="tour-compare-btn"
                                     asChild
                                     variant="ghost"
                                     className="gap-2"

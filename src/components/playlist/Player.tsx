@@ -173,7 +173,7 @@ export default function Player({ video, videos, onClose, onNavigate }: PlayerPro
     return (
         <div
             className={cn(
-                "grid transition-[grid-template-rows] duration-300 ease-in-out",
+                "grid transition-[grid-template-rows] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                 open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
             )}
         >

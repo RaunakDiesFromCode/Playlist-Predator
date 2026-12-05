@@ -55,10 +55,10 @@ export default function ResumeWatchingPanel({
                     </p>
                 </div>
 
-                <div className="shrink-0 flex flex-col items-center justify-center gap-1.5">
+                <div className="shrink-0 flex flex-col items-stretch justify-center gap-0 border border-primary">
                     <Badge
                         variant="secondary"
-                        className="h-5 px-2 text-[10px] w-full justify-center rounded-none"
+                        className="h-5 px-2 text-[10px] w-full justify-center rounded-none border-0 border-b border-primary/20"
                     >
                         {hasFinished
                             ? "Completed"
@@ -67,7 +67,7 @@ export default function ResumeWatchingPanel({
                     <Button
                         asChild
                         size="sm"
-                        className="shrink-0 gap-1.5 rounded-none"
+                        className="shrink-0 gap-1.5 rounded-none border-0"
                     >
                         <Link
                             href={target.href}

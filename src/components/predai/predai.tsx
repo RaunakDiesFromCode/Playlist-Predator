@@ -72,7 +72,7 @@ function EmptyState() {
                     Your playlist-aware study assistant. Ask about videos,
                     topics, or what to study next.
                 </p>
-                <p className="mt-2 max-w-sm text-sm text-muted-foreground/40">
+                <p className="mt-2 max-w-sm text-xs leading-relaxed text-muted-foreground">
                     PredAI is a free AI assistant and might face rate limits or
                     downtime. If you encounter issues, please try again later.
                     For best results, ask questions related to the

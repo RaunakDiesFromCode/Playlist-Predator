@@ -94,10 +94,10 @@ export default function SidebarItem({
     const item = (
         <div
             className={cn(
-                "group my-1 flex w-full min-w-0 items-center justify-start overflow-hidden rounded-none py-2 text-sm transition-all",
+                "group my-1 flex w-full min-w-0 items-center justify-start overflow-hidden rounded-none border border-transparent py-2 text-sm transition-colors",
                 collapsed ? "px-2" : "gap-3 px-3",
                 active
-                    ? "border border-primary/10 bg-primary/10 font-medium text-foreground shadow-sm"
+                    ? "border-primary/20 bg-primary/10 font-medium text-foreground"
                     : "text-muted-foreground hover:border-border hover:bg-muted/60 hover:text-foreground",
             )}
         >
@@ -134,7 +134,7 @@ export default function SidebarItem({
                     <DropdownMenuTrigger asChild>
                         <button
                             type="button"
-                            className="shrink-0 p-1 text-muted-foreground opacity-0 transition-opacity hover:text-foreground group-hover:opacity-100 focus:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                            className="shrink-0 p-1.5 text-muted-foreground opacity-100 md:opacity-0 transition-opacity hover:text-foreground md:group-hover:opacity-100 md:group-focus-within:opacity-100 focus:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                             aria-label="Playlist actions"
                             onClick={(e) => e.stopPropagation()}
                         >

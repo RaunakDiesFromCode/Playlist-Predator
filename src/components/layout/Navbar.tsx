@@ -7,6 +7,7 @@ import { useCallback, memo, useState } from "react";
 
 import {
     BarChart3,
+    Compass,
     Home,
     LogOut,
     Scale,
@@ -45,6 +46,11 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
     const { canAccess: showAdminLink } = useAdminAccess();
     const [menuOpen, setMenuOpen] = useState(false);
 
+    const handleStartTour = useCallback(() => {
+        setMenuOpen(false);
+        window.dispatchEvent(new CustomEvent("start-app-tour"));
+    }, []);
+
     // Stable reference prevents child re-renders on parent updates
     const handleLogout = useCallback(async () => {
         const { supabase } = await import("@/lib/supabase/client");
@@ -54,11 +60,11 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
 
     return (
         <nav
-            className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/90"
+            className="sticky top-0 z-50 border-b border-border bg-background"
             aria-label="Main"
         >
             {/* padding for iOS safe area (notch) */}
-            <div className="mx-auto flex max-w-7xl items-center gap-2 sm:gap-3 px-3 pt-[calc(0.5rem+env(safe-area-inset-top))]">
+            <div className="mx-auto flex max-w-7xl items-center gap-2 sm:gap-3 px-3 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2">
                 {/* Skip navigation link for keyboard users */}
                 <a
                     href="#main-content"
@@ -68,6 +74,7 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
                 </a>
                 <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                     <Button
+                        id="tour-sidebar-toggle"
                         variant="ghost"
                         size="icon"
                         onClick={toggleSidebar}
@@ -78,6 +85,7 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
                     </Button>
 
                     <Link
+                        id="tour-brand"
                         href="/"
                         className="flex items-center gap-2 font-semibold text-sm sm:text-base md:text-lg truncate"
                     >
@@ -103,6 +111,7 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
                                         <TooltipTrigger asChild>
                                             <DropdownMenuTrigger asChild>
                                                 <Button
+                                                    id="tour-profile-menu"
                                                     variant="ghost"
                                                     className="h-10 max-w-[120px] sm:max-w-[220px] justify-start gap-1 px-2 sm:px-3"
                                                     aria-label="Open profile menu"
@@ -165,6 +174,14 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
                                         <ThemeToggle />
                                     </DropdownMenuItem>
 
+                                    <DropdownMenuItem
+                                        onClick={handleStartTour}
+                                        className="cursor-pointer"
+                                    >
+                                        <Compass className="h-4 w-4" aria-hidden="true" />
+                                        App Tour
+                                    </DropdownMenuItem>
+
                                     {showAdminLink && (
                                         <DropdownMenuItem asChild>
                                             <Link href="/admin">
@@ -177,7 +194,7 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
                                     <DropdownMenuSeparator />
 
                                     <DropdownMenuItem
-                                        className="flex items-center gap-2 text-red-600 focus:text-red-600 cursor-pointer"
+                                        className="flex items-center gap-2 text-destructive focus:text-destructive cursor-pointer"
                                         onClick={handleLogout}
                                     >
                                         <LogOut className="h-4 w-4" aria-hidden="true" />
@@ -186,7 +203,17 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
                                 </DropdownMenuContent>
                             </DropdownMenu>
                         ) : (
-                            <div className="flex items-center gap-1.5 sm:gap-2">
+                            <div id="tour-profile-menu" className="flex items-center gap-1.5 sm:gap-2">
+                                <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    onClick={handleStartTour}
+                                    aria-label="Start application tour"
+                                    title="Start application tour"
+                                    className="h-9 w-9 text-muted-foreground hover:text-foreground"
+                                >
+                                    <Compass className="h-4 w-4" />
+                                </Button>
                                 <ThemeToggle variant="button" className="h-9 w-9 text-muted-foreground hover:text-foreground" />
                                 <Button asChild variant="outline" size="sm" className="h-9 px-3">
                                     <Link href="/login">Login</Link>

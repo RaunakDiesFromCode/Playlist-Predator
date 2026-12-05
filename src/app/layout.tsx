@@ -55,7 +55,7 @@ export default function RootLayout({
             lang="en"
             suppressHydrationWarning
             data-anniversary={anniversary ? "true" : undefined}
-            className={`${jetbrainsMono.variable} font-mono${anniversary ? " anniversary" : ""}`}
+            className={`${jetbrainsMono.variable} font-sans font-mono${anniversary ? " anniversary" : ""}`}
         >
             <Body>
                 <TopLoader />

@@ -90,7 +90,7 @@ function SidebarContent({
 
         return (
             <div className="flex flex-1 min-h-0 items-center justify-center px-4 py-6">
-                <div className="w-full max-w-sm rounded-none bg-muted/20 p-5 text-center shadow-sm">
+                <div className="w-full max-w-sm rounded-none border border-border bg-muted/20 p-5 text-center">
                     <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-none bg-primary/10 text-primary">
                         <LibraryBig className="h-6 w-6" />
                     </div>
@@ -369,8 +369,9 @@ export default function Sidebar({
     return (
         <>
             <aside
+                id="tour-sidebar"
                 className={cn(
-                    "hidden md:flex md:sticky md:top-0 md:h-screen md:shrink-0 flex-col overflow-hidden border-r border-border bg-background/95 backdrop-blur transition-[width] duration-200 ease-out",
+                    "hidden md:flex md:sticky md:top-0 md:h-screen md:shrink-0 flex-col overflow-hidden border-r border-border bg-background transition-[width] duration-200 ease-out",
                     collapsed ? "w-16" : "w-72",
                 )}
             >
@@ -415,7 +416,7 @@ export default function Sidebar({
                             </SheetHeader>
                         </div>
 
-                        <div className="flex h-full min-h-0 flex-col bg-background/95 backdrop-blur">
+                        <div className="flex h-full min-h-0 flex-col bg-background">
                             <SidebarContent
                                 user={user}
                                 authLoading={authLoading}

@@ -117,7 +117,7 @@ export default async function InsightsPage() {
     const summary = calculateLearningSummary(overview, rankings);
 
     return (
-        <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 p-4">
+        <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 p-4 sm:p-6">
             <div className="space-y-3">
                 <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
                     Insights
