@@ -26,13 +26,12 @@ import {
 } from "@/components/ui/drawer";
 import {
     LogIn,
-    NotebookPen,
     Sparkles,
-    StickyNote,
     ScanSearch,
     Users,
 } from "lucide-react";
-import PredAI from "@/components/predai/predai";
+import PredAI from "@/components/predai/PredAI";
+import type { PredAIProgressUpdate } from "@/types/predai";
 import PlaylistFriendsTab from "@/components/playlist/PlaylistFriendsTab";
 import { LobbyInfo } from "@/types/friends";
 import Link from "next/link";
@@ -551,7 +550,7 @@ export default function PlaylistClient({
     const searchParams = useSearchParams();
 
     const [activeTab, setActiveTab] = useState<
-        "overview" | "PredAI" | "Notes" | "Crew"
+        "overview" | "PredAI" | "Crew"
     >("overview");
 
     useEffect(() => {
@@ -589,6 +588,23 @@ export default function PlaylistClient({
     const handleClosePlayer = useCallback(() => {
         setActiveVideo(null);
     }, []);
+
+    const handlePredAIProgressUpdated = useCallback(
+        (updates: PredAIProgressUpdate[]) => {
+            setProgress((prev) => {
+                const next = { ...prev };
+                const now = new Date().toISOString();
+                for (const item of updates) {
+                    next[item.videoId] = {
+                        status: item.status,
+                        updatedAt: now,
+                    };
+                }
+                return next;
+            });
+        },
+        [],
+    );
 
     if (loading) return <PlaylistPageSkeleton />;
     if (error) {
@@ -654,21 +670,6 @@ export default function PlaylistClient({
                 <button
                     type="button"
                     role="tab"
-                    aria-selected={activeTab === "Notes"}
-                    onClick={() => setActiveTab("Notes")}
-                    className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-none px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
-                        activeTab === "Notes"
-                            ? "bg-primary text-primary-foreground"
-                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                    }`}
-                >
-                    <span className="flex items-center gap-1.5">
-                        Notes <NotebookPen size={15} />
-                    </span>
-                </button>
-                <button
-                    type="button"
-                    role="tab"
                     aria-selected={activeTab === "Crew"}
                     onClick={() => setActiveTab("Crew")}
                     className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-none px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
@@ -713,22 +714,19 @@ export default function PlaylistClient({
                     <PredAI
                         playlistId={playlistId}
                         initialData={initialData}
-                        initialProgress={initialProgress}
+                        onProgressUpdated={handlePredAIProgressUpdated}
                     />
                 ) : (
                     <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
                         <LogIn className="h-10 w-10 text-muted-foreground" />
-
                         <h2 className="text-lg font-semibold">
                             Sign in to use PredAI
                         </h2>
-
                         <p className="max-w-xs text-sm text-muted-foreground">
                             PredAI is available exclusively to signed-in users.
                             Please sign in to access your personalized study
                             assistant.
                         </p>
-
                         <Link
                             href="/login"
                             className="mt-2 inline-flex items-center gap-2 rounded-none bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
@@ -738,29 +736,6 @@ export default function PlaylistClient({
                         </Link>
                     </div>
                 )}
-            </div>
-
-            <div
-                style={{ display: activeTab === "Notes" ? "flex" : "none" }}
-                className="h-full flex-1 flex-col overflow-hidden"
-            >
-                <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-none border border-border bg-muted">
-                        <StickyNote className="h-8 w-8 text-muted-foreground" />
-                    </div>
-
-                    <h2 className="text-xl font-bold">Notes</h2>
-
-                    <p className="max-w-xs text-sm text-muted-foreground">
-                        Jot down thoughts, summaries, and key takeaways for each
-                        video. Your notes will sync across devices.
-                    </p>
-
-                    <div className="mt-2 inline-flex items-center gap-2 rounded-none border border-border bg-muted px-3 py-1.5 text-xs font-medium text-muted-foreground">
-                        <span className="inline-block h-1.5 w-1.5 rounded-full bg-amber-500" />
-                        Coming Soon
-                    </div>
-                </div>
             </div>
 
             <div

@@ -1,10 +1,10 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { ChatMessage } from "@/types/predai";
+import type { ChatMessage } from "@/types/predai";
 
 export async function getOrCreateConversation(
     youtubePlaylistId: string,
     userId: string,
-) {
+): Promise<string> {
     const supabase = await createSupabaseServerClient();
 
     let playlistDbId: string;
@@ -19,7 +19,6 @@ export async function getOrCreateConversation(
     if (playlist) {
         playlistDbId = playlist.id;
     } else {
-        // Auto-create playlist row if not yet saved to prevent race conditions breaking PredAI
         const { data: newPlaylist, error: createError } = await supabase
             .from("playlists")
             .insert({
@@ -30,7 +29,6 @@ export async function getOrCreateConversation(
             .single();
 
         if (createError || !newPlaylist) {
-            // In case of concurrent insert conflict, retry lookup once
             const { data: retryPlaylist } = await supabase
                 .from("playlists")
                 .select("id")
