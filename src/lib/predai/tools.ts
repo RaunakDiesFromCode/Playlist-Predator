@@ -83,22 +83,23 @@ export function createPredAITools({
             // Cap returned slice to 50 items to stay within token budget
             const sliced = filtered.slice(0, 50);
 
-            return JSON.stringify({
-                playlistTitle: analysis.playlist.title,
-                channelTitle: analysis.playlist.channelTitle,
-                summary: {
-                    totalVideos: enriched.length,
-                    done: doneCount,
-                    rewatch: rewatchCount,
-                    skipped: skippedCount,
-                    remaining: remainingCount,
-                    totalDuration: analysis.summary.totalDuration,
-                },
-                nextUnwatchedVideo: nextUp,
-                returnedCount: sliced.length,
-                totalMatching: filtered.length,
-                videos: sliced,
-            });
+            const header = [
+                `Playlist: ${analysis.playlist.title} | Channel: ${analysis.playlist.channelTitle}`,
+                `Progress: ${doneCount}/${enriched.length} done, ${rewatchCount} rewatch, ${skippedCount} skipped, ${remainingCount} remaining | Total: ${analysis.summary.totalDuration} | Next: ${nextUp ? `#${nextUp.position} (${nextUp.title})` : "None"}`,
+                `Showing ${sliced.length} of ${filtered.length} matching videos (position | status | duration | title):`,
+            ];
+
+            const lines = sliced.map(
+                (v) => `${v.position} | ${v.status} | ${v.duration} | ${v.title}`,
+            );
+
+            if (filtered.length > sliced.length) {
+                lines.push(
+                    `... (${filtered.length - sliced.length} more; pass startPosition/endPosition to inspect further)`,
+                );
+            }
+
+            return [...header, ...lines].join("\n");
         },
         {
             name: "get_playlist_videos",
@@ -146,29 +147,38 @@ export function createPredAITools({
             const details = matched.map((v) => {
                 const description = v.description?.trim() ?? "";
                 const chapters = description
-                    ? extractChaptersFromDescription(description)
+                    ? extractChaptersFromDescription(description).slice(0, 15)
                     : [];
+                const status = (progress[v.videoId]?.status ??
+                    "NONE") as VideoStatus;
+                const trimmedDesc =
+                    description.length > 500
+                        ? `${description.slice(0, 500)}...`
+                        : description;
 
-                return {
-                    position: v.position,
-                    videoId: v.videoId,
-                    title: v.title,
-                    duration: v.durationFormatted,
-                    status: (progress[v.videoId]?.status ??
-                        "NONE") as VideoStatus,
-                    publishedAt: v.publishedAt ?? null,
-                    watchUrl:
-                        v.watchUrl ??
-                        `https://www.youtube.com/watch?v=${v.videoId}`,
-                    chapters,
-                    description:
-                        description.length > 1500
-                            ? `${description.slice(0, 1500)}...`
-                            : description,
-                };
+                const parts = [
+                    `#${v.position} ${v.title} (${v.durationFormatted}, status: ${status})`,
+                ];
+                if (chapters.length > 0) {
+                    const formatSec = (s: number) => {
+                        const h = Math.floor(s / 3600);
+                        const m = Math.floor((s % 3600) / 60);
+                        const sec = s % 60;
+                        return h > 0
+                            ? `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`
+                            : `${m}:${String(sec).padStart(2, "0")}`;
+                    };
+                    parts.push(
+                        `Chapters: ${chapters.map((c) => `${formatSec(c.startSeconds)} ${c.title}`).join(" | ")}`,
+                    );
+                }
+                if (trimmedDesc) {
+                    parts.push(`Description: ${trimmedDesc}`);
+                }
+                return parts.join("\n");
             });
 
-            return JSON.stringify({ videos: details });
+            return details.join("\n---\n");
         },
         {
             name: "get_video_details",
@@ -286,7 +296,7 @@ export function createPredAITools({
                     body: JSON.stringify({
                         api_key: apiKey,
                         query,
-                        max_results: 5,
+                        max_results: 3,
                         include_answer: true,
                         search_depth: "basic",
                     }),
@@ -312,7 +322,7 @@ export function createPredAITools({
                     results: (data.results ?? []).map((r) => ({
                         title: r.title,
                         url: r.url,
-                        content: r.content.slice(0, 600),
+                        content: r.content.slice(0, 300),
                     })),
                 });
             } catch (err) {

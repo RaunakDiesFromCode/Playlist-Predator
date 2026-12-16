@@ -7,7 +7,13 @@ import {
 } from "@langchain/langgraph";
 import { ToolNode } from "@langchain/langgraph/prebuilt";
 import { ChatGroq } from "@langchain/groq";
-import { AIMessage, SystemMessage } from "@langchain/core/messages";
+import {
+    AIMessage,
+    BaseMessage,
+    HumanMessage,
+    SystemMessage,
+    ToolMessage,
+} from "@langchain/core/messages";
 import {
     createPredAITools,
     type CreatePredAIToolsOptions,
@@ -50,10 +56,80 @@ export function createPredAIGraph(options: CreatePredAIToolsOptions) {
 
     const modelWithTools = llm.bindTools(tools);
 
+const MAX_STATE_CHARS = 14_000;
+
+function messageCharLength(msg: BaseMessage): number {
+    if (typeof msg.content === "string") return msg.content.length;
+    return JSON.stringify(msg.content ?? "").length;
+}
+
+function isTokenLimitError(err: unknown): boolean {
+    const msg = err instanceof Error ? err.message : String(err ?? "");
+    return (
+        msg.includes("413") ||
+        msg.includes("rate_limit_exceeded") ||
+        msg.includes("Request too large") ||
+        msg.includes("tokens per minute")
+    );
+}
+
+/**
+ * Keeps `state.messages` within a safe character budget for Groq's ITPM limit
+ * by compacting older ToolMessages first and dropping oldest history turns if needed.
+ */
+function compactMessagesForBudget(
+    messages: BaseMessage[],
+    maxChars = MAX_STATE_CHARS,
+): BaseMessage[] {
+    const total = messages.reduce((sum, m) => sum + messageCharLength(m), 0);
+    if (total <= maxChars) return messages;
+
+    // 1. Truncate older ToolMessages (keep the last 2 ToolMessages untouched)
+    let lastToolIndices = 0;
+    const result = [...messages];
+    for (let i = result.length - 1; i >= 0; i--) {
+        if (result[i] instanceof ToolMessage) {
+            lastToolIndices++;
+            if (lastToolIndices > 2) {
+                const tm = result[i] as ToolMessage;
+                const text =
+                    typeof tm.content === "string"
+                        ? tm.content
+                        : JSON.stringify(tm.content);
+                if (text.length > 400) {
+                    result[i] = new ToolMessage({
+                        content: `${text.slice(0, 400)}\n...[truncated]`,
+                        tool_call_id: tm.tool_call_id,
+                        name: tm.name,
+                    });
+                }
+            }
+        }
+    }
+
+    // 2. Drop oldest messages (while keeping at least the last 2 messages / latest user turn)
+    let currentTotal = result.reduce((sum, m) => sum + messageCharLength(m), 0);
+    let startIdx = 0;
+    while (currentTotal > maxChars && startIdx < result.length - 2) {
+        currentTotal -= messageCharLength(result[startIdx]);
+        startIdx++;
+    }
+    // Ensure we don't start on an orphaned ToolMessage
+    while (
+        startIdx < result.length - 1 &&
+        result[startIdx] instanceof ToolMessage
+    ) {
+        startIdx++;
+    }
+
+    return result.slice(startIdx);
+}
+
     async function callModel(state: PredAIStateType) {
+        const budgetedMessages = compactMessagesForBudget(state.messages);
         const promptMessages = [
             new SystemMessage(SYSTEM_PROMPT),
-            ...state.messages,
+            ...budgetedMessages,
         ];
 
         try {
@@ -74,6 +150,36 @@ export function createPredAIGraph(options: CreatePredAIToolsOptions) {
                 ]);
                 return { messages: [retryResponse] };
             }
+
+            // If we still hit Groq's token-per-minute limit, aggressively trim to latest turn and retry once
+            if (isTokenLimitError(err)) {
+                const lastHumanIdx = [...state.messages]
+                    .reverse()
+                    .findIndex((m) => m instanceof HumanMessage);
+                const sliceFrom =
+                    lastHumanIdx >= 0
+                        ? state.messages.length - 1 - lastHumanIdx
+                        : Math.max(0, state.messages.length - 2);
+                const minimal = compactMessagesForBudget(
+                    state.messages.slice(sliceFrom),
+                    6_000,
+                );
+                try {
+                    const retryResponse = await modelWithTools.invoke([
+                        new SystemMessage(SYSTEM_PROMPT),
+                        ...minimal,
+                    ]);
+                    return { messages: [retryResponse] };
+                } catch (retryErr) {
+                    if (isTokenLimitError(retryErr)) {
+                        throw new Error(
+                            "Groq's input token limit (7,000 tokens/min) was reached. Please wait a few seconds and try again.",
+                        );
+                    }
+                    throw retryErr;
+                }
+            }
+
             throw err;
         }
     }
