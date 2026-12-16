@@ -9,7 +9,7 @@ export function EmptyState() {
         <Card className="border-dashed bg-muted/30">
             <CardContent className="flex flex-col gap-6 p-6 sm:p-8">
                 <div className="space-y-3">
-                    <div className="inline-flex items-center gap-2 rounded-none border bg-background px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm">
+                    <div className="inline-flex items-center gap-2 rounded-xl border bg-background px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm">
                         <BarChart3 className="h-3.5 w-3.5" />
                         No insights yet
                     </div>
@@ -26,7 +26,7 @@ export function EmptyState() {
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-3">
-                    <div className="rounded-none border bg-background p-4">
+                    <div className="rounded-xl border bg-background p-4">
                         <ListVideo className="mb-2 h-5 w-5 text-muted-foreground" />
                         <p className="text-sm font-medium">
                             Track Progress
@@ -35,7 +35,7 @@ export function EmptyState() {
                             Mark videos as done, skipped, or to rewatch
                         </p>
                     </div>
-                    <div className="rounded-none border bg-background p-4">
+                    <div className="rounded-xl border bg-background p-4">
                         <CheckCircle2 className="mb-2 h-5 w-5 text-muted-foreground" />
                         <p className="text-sm font-medium">
                             View Breakdowns
@@ -44,7 +44,7 @@ export function EmptyState() {
                             See completion rates and status distributions
                         </p>
                     </div>
-                    <div className="rounded-none border bg-background p-4">
+                    <div className="rounded-xl border bg-background p-4">
                         <Clock3 className="mb-2 h-5 w-5 text-muted-foreground" />
                         <p className="text-sm font-medium">
                             Review Activity

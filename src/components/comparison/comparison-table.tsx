@@ -141,7 +141,7 @@ function ComparisonRow({
         <TableRow>
             <TableCell className="align-top">
                 <div className="flex items-start gap-3">
-                    <div className="relative h-12 w-20 shrink-0 overflow-hidden rounded-none border bg-muted">
+                    <div className="relative h-12 w-20 shrink-0 overflow-hidden rounded-xl border bg-muted">
                         {item.thumbnail ? (
                             <Image
                                 src={item.thumbnail}
@@ -203,7 +203,7 @@ function MobileComparisonRow({
     return (
         <div className="space-y-4 px-4 py-4">
             <div className="flex items-start gap-3">
-                <div className="relative h-14 w-24 shrink-0 overflow-hidden rounded-none border bg-muted">
+                <div className="relative h-14 w-24 shrink-0 overflow-hidden rounded-xl border bg-muted">
                     {item.thumbnail ? (
                         <Image
                             src={item.thumbnail}
@@ -257,7 +257,7 @@ function MobileComparisonRow({
 
 function Metric({ label, value }: { label: string; value: string }) {
     return (
-        <div className="rounded-none border bg-muted/20 px-3 py-2 min-w-0">
+        <div className="rounded-xl border bg-muted/20 px-3 py-2 min-w-0">
             <p className="text-[11px] uppercase tracking-wide text-muted-foreground truncate">
                 {label}
             </p>

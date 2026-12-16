@@ -3,8 +3,8 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --font-sans: var(--font-jetbrains-mono);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -39,22 +39,77 @@
   --color-sidebar-border: hsl(var(--sidebar-border));
   --color-sidebar-ring: hsl(var(--sidebar-ring));
 
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
+  --radius-lg: var(--shape-rect-lg);
+  --radius-md: var(--shape-rect-md);
+  --radius-sm: var(--shape-rect-sm);
+}
+
+/* ── Centralized Shape System ─────────────────────────────────────────── */
+:root {
+  --shape-squircle-lg: 18px;
+  --shape-squircle-md: 12px;
+  --shape-rect-lg: 14px;
+  --shape-rect-md: 10px;
+  --shape-rect-sm: 6px;
+  --shape-rect-xs: 3px;
+  --shape-capsule: 9999px;
+  --shape-circle: 9999px;
+}
+
+@utility shape-squircle {
+  border-radius: var(--shape-squircle-lg);
+  corner-shape: squircle;
+}
+
+@utility shape-squircle-md {
+  border-radius: var(--shape-squircle-md);
+  corner-shape: squircle;
+}
+
+@utility shape-rect-lg {
+  border-radius: var(--shape-rect-lg);
+}
+
+@utility shape-rect-md {
+  border-radius: var(--shape-rect-md);
+}
+
+@utility shape-rect-sm {
+  border-radius: var(--shape-rect-sm);
+}
+
+@utility shape-rect-xs {
+  border-radius: var(--shape-rect-xs);
+}
+
+@utility shape-capsule {
+  border-radius: var(--shape-capsule);
+}
+
+@utility shape-circle {
+  border-radius: var(--shape-circle);
 }
 
 body {
   overscroll-behavior-y: none;
   overflow-y: auto;
-  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Optical sizing and negative tracking for display headings */
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
 }
 
 html.theme-transitioning *,
 html.theme-transitioning *::before,
 html.theme-transitioning *::after {
   transition-property: background-color, border-color, color, fill, stroke, text-decoration-color, box-shadow, outline-color;
-  transition-duration: 700ms;
+  transition-duration: 300ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -85,7 +140,7 @@ html.theme-transitioning *::after {
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
+    --radius: 0.875rem;
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
@@ -173,7 +228,7 @@ html.theme-transitioning *::after {
 
 .markdown-body {
   @apply text-sm leading-relaxed;
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-family: var(--font-sans);
   overflow-wrap: anywhere;
   word-break: break-word;
 }
@@ -361,35 +416,70 @@ html.theme-transitioning *::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+
   .animate-fade-in-up {
     animation: none;
+  }
+
+  .animate-pulse {
+    animation: none !important;
   }
 
   html.theme-transitioning *,
   html.theme-transitioning *::before,
   html.theme-transitioning *::after {
-    transition-duration: 0ms;
+    transition-duration: 0ms !important;
   }
 }
 
-/* ── Driver.js App Tour Styling (Matches Playlist Predator UI) ─────────── */
+@media (prefers-reduced-transparency: reduce) {
+  .backdrop-blur-md,
+  .backdrop-blur-lg,
+  .backdrop-blur-xl,
+  .backdrop-blur-2xl {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: hsl(var(--background)) !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border: 0 0% 60%;
+  }
+  .dark {
+    --border: 0 0% 35%;
+  }
+}
+
+/* ── Driver.js App Tour Styling (Matches Apple-style Squircle UI) ─────────── */
 
 :root {
-  --driver-popover-font-family: var(--font-jetbrains-mono), monospace;
+  --driver-popover-font-family: var(--font-sans);
 }
 
 .driver-popover,
 .driver-popover * {
-  font-family: var(--font-jetbrains-mono), monospace !important;
+  font-family: var(--font-sans) !important;
 }
 
 .driver-popover.pp-tour-popover {
-  background-color: hsl(var(--popover)) !important;
+  background-color: hsl(var(--popover) / 0.88) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
   color: hsl(var(--popover-foreground)) !important;
-  border: 1px solid hsl(var(--border)) !important;
-  border-radius: 0px !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
-  font-family: var(--font-jetbrains-mono), monospace !important;
+  border: 1px solid hsl(var(--border) / 0.7) !important;
+  border-radius: var(--shape-rect-lg) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18) !important;
+  font-family: var(--font-sans) !important;
   padding: 16px !important;
   max-width: 320px !important;
   min-width: 260px !important;
@@ -423,7 +513,7 @@ html.theme-transitioning *::after {
   font-size: 16px !important;
   line-height: 24px !important;
   text-align: center !important;
-  border-radius: 0px !important;
+  border-radius: var(--shape-rect-sm) !important;
   transition: color 0.15s ease !important;
 }
 
@@ -453,8 +543,8 @@ html.theme-transitioning *::after {
 .driver-popover.pp-tour-popover .driver-popover-footer-btn {
   font-family: inherit !important;
   font-size: 12px !important;
-  border-radius: 0px !important;
-  padding: 4px 10px !important;
+  border-radius: var(--shape-rect-sm) !important;
+  padding: 5px 12px !important;
   line-height: 1.4 !important;
   cursor: pointer !important;
   transition: all 0.15s ease !important;
@@ -488,6 +578,6 @@ html.theme-transitioning *::after {
 .driver-active-element {
   outline: 2px solid hsl(var(--primary)) !important;
   outline-offset: 3px !important;
-  border-radius: 0px !important;
+  border-radius: var(--shape-rect-md) !important;
 }
 

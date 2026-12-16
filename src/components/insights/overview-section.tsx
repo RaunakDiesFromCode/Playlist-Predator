@@ -65,7 +65,7 @@ export function OverviewSection({ data }: OverviewSectionProps) {
                         <p className="text-sm font-medium text-muted-foreground">
                             Playlists Tracked
                         </p>
-                        <div className="rounded-none border bg-muted/60 p-2 text-muted-foreground">
+                        <div className="rounded-xl border bg-muted/60 p-2 text-muted-foreground">
                             <ListVideo className="h-4 w-4" />
                         </div>
                     </div>
@@ -84,7 +84,7 @@ export function OverviewSection({ data }: OverviewSectionProps) {
                         <p className="text-sm font-medium text-muted-foreground">
                             Videos Completed
                         </p>
-                        <div className="rounded-none border bg-muted/60 p-2 text-muted-foreground">
+                        <div className="rounded-xl border bg-muted/60 p-2 text-muted-foreground">
                             <CheckCircle2 className="h-4 w-4" />
                         </div>
                     </div>
@@ -103,7 +103,7 @@ export function OverviewSection({ data }: OverviewSectionProps) {
                         <p className="text-sm font-medium text-muted-foreground">
                             Completion Rate
                         </p>
-                        <div className="rounded-none border bg-muted/60 p-2 text-muted-foreground">
+                        <div className="rounded-xl border bg-muted/60 p-2 text-muted-foreground">
                             <Percent className="h-4 w-4" />
                         </div>
                     </div>
@@ -122,7 +122,7 @@ export function OverviewSection({ data }: OverviewSectionProps) {
                         <p className="text-sm font-medium text-muted-foreground">
                             Last Active
                         </p>
-                        <div className="rounded-none border bg-muted/60 p-2 text-muted-foreground">
+                        <div className="rounded-xl border bg-muted/60 p-2 text-muted-foreground">
                             <Clock3 className="h-4 w-4" />
                         </div>
                     </div>

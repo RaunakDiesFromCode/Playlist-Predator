@@ -23,7 +23,7 @@ export function ProgressBreakdown({ data }: ProgressBreakdownProps) {
                 </p>
             </CardHeader>
             <CardContent className="space-y-5">
-                <div className="h-3 overflow-hidden rounded-none bg-muted">
+                <div className="h-3 overflow-hidden rounded-xl bg-muted">
                     <div className="flex h-full w-full">
                         <div
                             className="h-full bg-emerald-500"
@@ -45,7 +45,7 @@ export function ProgressBreakdown({ data }: ProgressBreakdownProps) {
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="space-y-2 rounded-none border border-l-4 border-l-emerald-500 p-4">
+                    <div className="space-y-2 rounded-xl border border-l-4 border-l-emerald-500 p-4">
                         <div className="flex items-center justify-between gap-3">
                             <p className="font-medium">Completed</p>
                             <p className="text-sm tabular-nums text-muted-foreground">
@@ -57,7 +57,7 @@ export function ProgressBreakdown({ data }: ProgressBreakdownProps) {
                         </p>
                     </div>
 
-                    <div className="space-y-2 rounded-none border border-l-4 border-l-rose-500 p-4">
+                    <div className="space-y-2 rounded-xl border border-l-4 border-l-rose-500 p-4">
                         <div className="flex items-center justify-between gap-3">
                             <p className="font-medium">Skipped</p>
                             <p className="text-sm tabular-nums text-muted-foreground">
@@ -69,7 +69,7 @@ export function ProgressBreakdown({ data }: ProgressBreakdownProps) {
                         </p>
                     </div>
 
-                    <div className="space-y-2 rounded-none border border-l-4 border-l-amber-500 p-4">
+                    <div className="space-y-2 rounded-xl border border-l-4 border-l-amber-500 p-4">
                         <div className="flex items-center justify-between gap-3">
                             <p className="font-medium">Rewatch</p>
                             <p className="text-sm tabular-nums text-muted-foreground">
@@ -81,7 +81,7 @@ export function ProgressBreakdown({ data }: ProgressBreakdownProps) {
                         </p>
                     </div>
 
-                    <div className="space-y-2 rounded-none border border-l-4 border-l-muted-foreground/40 p-4">
+                    <div className="space-y-2 rounded-xl border border-l-4 border-l-muted-foreground/40 p-4">
                         <div className="flex items-center justify-between gap-3">
                             <p className="font-medium">Remaining</p>
                             <p className="text-sm tabular-nums text-muted-foreground">

@@ -236,21 +236,21 @@ export default function PredAI({
     }
 
     return (
-        <div className="flex h-full flex-col overflow-hidden">
+        <div className="relative flex h-full flex-col overflow-hidden">
             {/* Messages */}
             <div
                 ref={scrollRef}
-                className="flex-1 overflow-y-auto p-4 space-y-4"
+                className="flex-1 min-h-0 overflow-y-auto p-4 pb-24 space-y-4"
             >
                 {isLoadingHistory ? (
                     <div className="space-y-3">
-                        <Skeleton className="h-10 w-3/4 rounded-none" />
-                        <Skeleton className="h-16 w-full rounded-none" />
-                        <Skeleton className="h-10 w-2/3 rounded-none" />
+                        <Skeleton className="h-10 w-3/4 rounded-xl" />
+                        <Skeleton className="h-16 w-full rounded-xl" />
+                        <Skeleton className="h-10 w-2/3 rounded-xl" />
                     </div>
                 ) : messages.length === 0 ? (
                     <div className="flex h-full flex-col items-center justify-center gap-4 text-center">
-                        <div className="flex h-12 w-12 items-center justify-center border border-border bg-muted">
+                        <div className="flex h-12 w-12 items-center justify-center shape-squircle border border-border bg-muted">
                             <Sparkles className="h-6 w-6 text-muted-foreground" />
                         </div>
                         <div className="space-y-1">
@@ -267,7 +267,7 @@ export default function PredAI({
                                     type="button"
                                     variant="outline"
                                     size="sm"
-                                    className="rounded-none text-xs"
+                                    className="shape-rect-md text-xs"
                                     onClick={() => void handleSend(prompt)}
                                 >
                                     {prompt}
@@ -286,7 +286,7 @@ export default function PredAI({
                             }`}
                         >
                             <div
-                                className={`max-w-[85%] border border-border px-3 py-2 text-sm ${
+                                className={`max-w-[85%] shape-rect-lg border border-border px-3.5 py-2.5 text-sm ${
                                     msg.role === "user"
                                         ? "bg-primary text-primary-foreground"
                                         : "bg-card text-card-foreground"
@@ -333,50 +333,52 @@ export default function PredAI({
                     )}
 
                 {error && (
-                    <div className="border border-destructive/50 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+                    <div className="shape-rect-md border border-destructive/50 bg-destructive/10 px-3 py-2 text-xs text-destructive">
                         {error}
                     </div>
                 )}
             </div>
 
-            {/* Input */}
-            <form
-                onSubmit={(e) => {
-                    e.preventDefault();
-                    void handleSend();
-                }}
-                className="flex items-center gap-2 border-t border-border p-3"
-            >
-                <Input
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    placeholder="Ask PredAI or update video statuses..."
-                    disabled={isStreaming}
-                    className="rounded-none text-sm"
-                />
-                {isStreaming ? (
-                    <Button
-                        type="button"
-                        variant="outline"
-                        size="icon"
-                        className="shrink-0 rounded-none"
-                        onClick={() => abortRef.current?.abort()}
-                        aria-label="Stop generating"
-                    >
-                        <Square className="h-4 w-4" />
-                    </Button>
-                ) : (
-                    <Button
-                        type="submit"
-                        size="icon"
-                        className="shrink-0 rounded-none"
-                        disabled={!input.trim()}
-                        aria-label="Send message"
-                    >
-                        <Send className="h-4 w-4" />
-                    </Button>
-                )}
-            </form>
+            {/* Floating translucent input dock */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-background/85 via-background/35 to-transparent px-3 pb-3 pt-8">
+                <form
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        void handleSend();
+                    }}
+                    className="pointer-events-auto flex items-center gap-2 shape-rect-md border border-border/60 bg-background/70 p-1.5 pl-3.5 shadow-[0_8px_30px_rgba(0,0,0,0.12)] ring-1 ring-white/15 backdrop-blur-xl backdrop-saturate-180 transition-[colors,box-shadow] duration-150 focus-within:ring-2 focus-within:ring-ring/40 dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)] dark:ring-white/10"
+                >
+                    <Input
+                        value={input}
+                        onChange={(e) => setInput(e.target.value)}
+                        placeholder="Ask PredAI or update video statuses..."
+                        disabled={isStreaming}
+                        className="min-w-0 flex-1 border-none bg-transparent px-0 text-sm shadow-none focus-visible:ring-0"
+                    />
+                    {isStreaming ? (
+                        <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            className="shrink-0"
+                            onClick={() => abortRef.current?.abort()}
+                            aria-label="Stop generating"
+                        >
+                            <Square className="h-4 w-4" />
+                        </Button>
+                    ) : (
+                        <Button
+                            type="submit"
+                            size="icon"
+                            className="shrink-0"
+                            disabled={!input.trim()}
+                            aria-label="Send message"
+                        >
+                            <Send className="h-4 w-4" />
+                        </Button>
+                    )}
+                </form>
+            </div>
         </div>
     );
 }

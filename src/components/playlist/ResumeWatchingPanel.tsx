@@ -27,10 +27,7 @@ export default function ResumeWatchingPanel({
 
     return (
         <div
-            className={cn(
-                "rounded-none border bg-muted/20 px-3 py-3",
-                className,
-            )}
+            className={cn("rounded-xl border bg-muted/20 px-3 py-3", className)}
         >
             <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0 space-y-1">
@@ -55,10 +52,11 @@ export default function ResumeWatchingPanel({
                     </p>
                 </div>
 
-                <div className="shrink-0 flex flex-col items-stretch justify-center gap-0 border border-primary">
+                <div className="shrink-0 flex flex-col items-stretch justify-center gap-0 ">
+                    {/* badge and button should have the same roundness and must be attached. the lower of the badge  and the upper of the button should have no rounding */}
                     <Badge
                         variant="secondary"
-                        className="h-5 px-2 text-[10px] w-full justify-center rounded-none border-0 border-b border-primary/20"
+                        className="h-5 px-2 text-[10px] w-full justify-center rounded-b-none rounded-t-sm border-primary"
                     >
                         {hasFinished
                             ? "Completed"
@@ -67,7 +65,7 @@ export default function ResumeWatchingPanel({
                     <Button
                         asChild
                         size="sm"
-                        className="shrink-0 gap-1.5 rounded-none border-0"
+                        className="shrink-0 gap-1.5 rounded-t-none border-0"
                     >
                         <Link
                             href={target.href}

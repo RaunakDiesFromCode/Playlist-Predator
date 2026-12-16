@@ -197,7 +197,7 @@ export default function HomeClient() {
                         {anniversaryMsg}
                     </p>
                 )}
-                <h1 className="text-center text-2xl font-bold sm:text-3xl break-words">
+                <h1 className="text-center text-2xl font-bold tracking-tight sm:text-3xl break-words">
                     {greeting}
                 </h1>
 
@@ -205,10 +205,10 @@ export default function HomeClient() {
                     <form
                         id="tour-playlist-form"
                         onSubmit={handleSubmit}
-                        className={`flex w-full items-center justify-center gap-2 rounded-none border p-1 transition-colors focus-within:ring-1 ${
+                        className={`flex w-full items-center justify-center gap-2 shape-rect-lg border bg-background/70 p-1 shadow-[0_8px_30px_rgba(0,0,0,0.10)] ring-1 ring-white/15 backdrop-blur-xl backdrop-saturate-180 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] dark:ring-white/10 transition-[colors,box-shadow] duration-150 focus-within:ring-2 ${
                             inputError
-                                ? "border-destructive focus-within:ring-destructive"
-                                : "border-border focus-within:border-ring focus-within:ring-ring"
+                                ? "border-destructive focus-within:ring-destructive/30"
+                                : "border-border/60 focus-within:border-ring focus-within:ring-ring/30"
                         }`}
                     >
                         <Label htmlFor="home-playlist-input" className="sr-only">
@@ -224,7 +224,7 @@ export default function HomeClient() {
                             aria-invalid={Boolean(inputError)}
                             aria-describedby={inputError ? "home-playlist-error" : undefined}
                             placeholder="Paste YouTube playlist or video link"
-                            className="min-w-0 border-none shadow-none outline-none focus-visible:ring-0"
+                            className="min-w-0 border-none bg-transparent shadow-none outline-none focus-visible:ring-0"
                         />
                         <Button
                             type="submit"
@@ -255,9 +255,9 @@ export default function HomeClient() {
                                     key={item.id}
                                     href={`/${item.id}`}
                                     scroll={false}
-                                    className="group flex items-center gap-2.5 rounded-none border border-border bg-card/60 p-2 text-left transition-colors hover:border-primary/40 hover:bg-muted/50"
+                                    className="group flex items-center gap-2.5 shape-rect-md border border-border/70 bg-card/70 p-2.5 text-left transition-[transform,colors] duration-150 ease-out active:scale-[0.98] hover:border-primary/40 hover:bg-muted/50"
                                 >
-                                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-none bg-muted text-[11px] font-semibold text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors">
+                                    <div className="flex h-7 w-7 shrink-0 items-center justify-center shape-rect-sm bg-muted text-[11px] font-semibold text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors">
                                         {item.title.trim().charAt(0).toUpperCase() || "?"}
                                     </div>
                                     <div className="min-w-0 flex-1">
@@ -283,7 +283,7 @@ export default function HomeClient() {
                                                 ),
                                             );
                                         }}
-                                        className="shrink-0 p-1 text-muted-foreground opacity-100 md:opacity-0 transition-opacity hover:text-foreground md:group-hover:opacity-100 focus-visible:opacity-100"
+                                        className="shrink-0 shape-circle p-1 text-muted-foreground opacity-100 md:opacity-0 transition-opacity hover:text-foreground md:group-hover:opacity-100 focus-visible:opacity-100"
                                     >
                                         <X className="h-3.5 w-3.5" />
                                     </button>

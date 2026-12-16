@@ -70,8 +70,8 @@ export default function Body({ children }: { children: React.ReactNode }) {
         <body
             className={
                 isHome
-                    ? "bg-background overflow-x-hidden overflow-y-auto md:overflow-y-hidden font-sans font-mono"
-                    : "bg-background overflow-x-hidden overflow-y-auto font-sans font-mono"
+                    ? "bg-background overflow-x-hidden overflow-y-auto md:overflow-y-hidden font-sans"
+                    : "bg-background overflow-x-hidden overflow-y-auto font-sans"
             }
         >
             <DomainRedirectBanner />
@@ -99,7 +99,7 @@ export default function Body({ children }: { children: React.ReactNode }) {
                         <div
                             id="main-content"
                             tabIndex={-1}
-                            className="flex flex-1 flex-col transition-all duration-200 outline-none"
+                            className="flex flex-1 flex-col transition-colors duration-200 outline-none"
                         >
                             {children}
                         </div>
