@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Loader2, Send, Sparkles, Square } from "lucide-react";
+import { ChevronDown, ChevronRight, Loader2, Send, Sparkles, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -45,6 +45,9 @@ export default function PredAI({
     const [isStreaming, setIsStreaming] = useState(false);
     const [activeTool, setActiveTool] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const [thinkingExpanded, setThinkingExpanded] = useState<
+        Record<string, boolean>
+    >({});
 
     const scrollRef = useRef<HTMLDivElement>(null);
     const abortRef = useRef<AbortController | null>(null);
@@ -133,6 +136,7 @@ export default function PredAI({
         abortRef.current = controller;
 
         let accumulated = "";
+        let accumulatedThinking = "";
         let resolvedConvId = conversationId;
 
         try {
@@ -185,6 +189,16 @@ export default function PredAI({
                         setActiveTool(event.tool);
                     } else if (event.type === "progress_updated") {
                         onProgressUpdated?.(event.updates);
+                    } else if (event.type === "thinking") {
+                        setActiveTool(null);
+                        accumulatedThinking += event.content;
+                        setMessages((prev) =>
+                            prev.map((m) =>
+                                m.id === assistantId
+                                    ? { ...m, thinking: accumulatedThinking }
+                                    : m,
+                            ),
+                        );
                     } else if (event.type === "token") {
                         setActiveTool(null);
                         accumulated += event.content;
@@ -276,48 +290,112 @@ export default function PredAI({
                         </div>
                     </div>
                 ) : (
-                    messages.map((msg) => (
-                        <div
-                            key={msg.id}
-                            className={`flex flex-col gap-1 ${
-                                msg.role === "user"
-                                    ? "items-end"
-                                    : "items-start"
-                            }`}
-                        >
+                    messages.map((msg, idx) => {
+                        const isLastAssistant =
+                            msg.role === "assistant" &&
+                            idx === messages.length - 1;
+                        const isCurrentlyStreaming =
+                            isStreaming && isLastAssistant;
+                        const hasThinking = Boolean(msg.thinking?.trim());
+                        const isExpanded =
+                            thinkingExpanded[msg.id] ??
+                            (isCurrentlyStreaming && !msg.content);
+
+                        return (
                             <div
-                                className={`max-w-[85%] shape-rect-lg border border-border px-3.5 py-2.5 text-sm ${
+                                key={msg.id}
+                                className={`flex flex-col gap-1 ${
                                     msg.role === "user"
-                                        ? "bg-primary text-primary-foreground"
-                                        : "bg-card text-card-foreground"
+                                        ? "items-end"
+                                        : "items-start"
                                 }`}
                             >
-                                {msg.role === "user" ? (
-                                    <p className="whitespace-pre-wrap">
-                                        {msg.content}
-                                    </p>
-                                ) : msg.content ? (
-                                    <div className="markdown-body">
-                                        <ReactMarkdown
-                                            remarkPlugins={[remarkGfm]}
-                                        >
+                                <div
+                                    className={`max-w-[85%] shape-rect-lg border border-border px-3.5 py-2.5 text-sm ${
+                                        msg.role === "user"
+                                            ? "bg-primary text-primary-foreground"
+                                            : "bg-card text-card-foreground"
+                                    }`}
+                                >
+                                    {msg.role === "user" ? (
+                                        <p className="whitespace-pre-wrap">
                                             {msg.content}
-                                        </ReactMarkdown>
-                                    </div>
-                                ) : (
-                                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                        <span>
-                                            {activeTool
-                                                ? (TOOL_LABELS[activeTool] ??
-                                                  `Running ${activeTool}...`)
-                                                : "Thinking..."}
-                                        </span>
-                                    </div>
-                                )}
+                                        </p>
+                                    ) : (
+                                        <div className="space-y-2">
+                                            {(hasThinking ||
+                                                (isCurrentlyStreaming &&
+                                                    !msg.content)) && (
+                                                <div className="space-y-1">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            setThinkingExpanded(
+                                                                (prev) => ({
+                                                                    ...prev,
+                                                                    [msg.id]:
+                                                                        !isExpanded,
+                                                                }),
+                                                            )
+                                                        }
+                                                        className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground transition-colors"
+                                                    >
+                                                        {isCurrentlyStreaming &&
+                                                        !msg.content ? (
+                                                            <Loader2 className="h-3 w-3 animate-spin" />
+                                                        ) : isExpanded ? (
+                                                            <ChevronDown className="h-3 w-3" />
+                                                        ) : (
+                                                            <ChevronRight className="h-3 w-3" />
+                                                        )}
+                                                        <span>
+                                                            {isCurrentlyStreaming &&
+                                                            activeTool
+                                                                ? (TOOL_LABELS[
+                                                                      activeTool
+                                                                  ] ??
+                                                                  `Running ${activeTool}...`)
+                                                                : isCurrentlyStreaming &&
+                                                                    !msg.content
+                                                                  ? "Thinking..."
+                                                                  : "Thought process"}
+                                                        </span>
+                                                        {isCurrentlyStreaming &&
+                                                            !msg.content &&
+                                                            hasThinking &&
+                                                            (isExpanded ? (
+                                                                <ChevronDown className="h-3 w-3 opacity-60" />
+                                                            ) : (
+                                                                <ChevronRight className="h-3 w-3 opacity-60" />
+                                                            ))}
+                                                    </button>
+
+                                                    {hasThinking &&
+                                                        isExpanded && (
+                                                            <div className="max-h-48 overflow-y-auto border-l-2 border-border/60 pl-2.5 text-[11px] leading-relaxed text-muted-foreground/85 whitespace-pre-wrap">
+                                                                {msg.thinking?.trim()}
+                                                            </div>
+                                                        )}
+                                                </div>
+                                            )}
+
+                                            {msg.content && (
+                                                <div className="markdown-body">
+                                                    <ReactMarkdown
+                                                        remarkPlugins={[
+                                                            remarkGfm,
+                                                        ]}
+                                                    >
+                                                        {msg.content}
+                                                    </ReactMarkdown>
+                                                </div>
+                                            )}
+                                        </div>
+                                    )}
+                                </div>
                             </div>
-                        </div>
-                    ))
+                        );
+                    })
                 )}
 
                 {isStreaming &&

@@ -4,6 +4,7 @@ export interface ChatMessage {
     id: string;
     role: "user" | "assistant";
     content: string;
+    thinking?: string;
     createdAt: number;
 }
 
@@ -15,6 +16,7 @@ export type PredAIProgressUpdate = {
 
 export type PredAIStreamEvent =
     | { type: "token"; content: string }
+    | { type: "thinking"; content: string }
     | { type: "tool_start"; tool: string }
     | { type: "progress_updated"; updates: PredAIProgressUpdate[] }
     | { type: "done"; conversationId: string }

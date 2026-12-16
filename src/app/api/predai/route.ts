@@ -6,27 +6,151 @@ import { createPredAIGraph } from "@/lib/predai/graph";
 import type { ChatMessage, PredAIStreamEvent } from "@/types/predai";
 import type { PlaylistAnalysisResponse } from "@/types/playlist";
 
-function extractTextContent(content: unknown): string {
-    if (typeof content === "string") return content;
-    if (Array.isArray(content)) {
-        return content
-            .map((part) => {
-                if (typeof part === "string") return part;
-                if (
-                    part &&
-                    typeof part === "object" &&
-                    "type" in part &&
-                    part.type === "text" &&
-                    "text" in part &&
-                    typeof part.text === "string"
-                ) {
-                    return part.text;
-                }
-                return "";
-            })
-            .join("");
+const MAX_HISTORY_MESSAGES = 8;
+const MAX_HISTORY_CHARS = 5_000;
+
+function stripThinkTags(text: string): string {
+    return text.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+}
+
+function trimHistory(messages: ChatMessage[]): ChatMessage[] {
+    const recent = messages.slice(-MAX_HISTORY_MESSAGES);
+    const kept: ChatMessage[] = [];
+    let totalChars = 0;
+
+    for (let i = recent.length - 1; i >= 0; i--) {
+        const msg = recent[i];
+        const cleaned =
+            msg.role === "assistant"
+                ? { ...msg, content: stripThinkTags(msg.content) }
+                : msg;
+        const len = cleaned.content.length;
+
+        if (kept.length > 0 && totalChars + len > MAX_HISTORY_CHARS) {
+            break;
+        }
+        totalChars += len;
+        kept.unshift(cleaned);
     }
-    return "";
+
+    return kept;
+}
+
+function extractChunkParts(chunk: unknown): {
+    text: string;
+    thinking: string;
+} {
+    if (!chunk || typeof chunk !== "object") {
+        return { text: "", thinking: "" };
+    }
+
+    const record = chunk as Record<string, unknown>;
+    let thinking = "";
+    let text = "";
+
+    const extra = record.additional_kwargs as
+        | Record<string, unknown>
+        | undefined;
+    if (extra) {
+        if (typeof extra.reasoning_content === "string") {
+            thinking += extra.reasoning_content;
+        } else if (typeof extra.reasoning === "string") {
+            thinking += extra.reasoning;
+        }
+    }
+
+    const content = record.content;
+    if (typeof content === "string") {
+        text += content;
+    } else if (Array.isArray(content)) {
+        for (const part of content) {
+            if (typeof part === "string") {
+                text += part;
+            } else if (part && typeof part === "object") {
+                const p = part as Record<string, unknown>;
+                if (
+                    (p.type === "thinking" || p.type === "reasoning") &&
+                    typeof p.thinking === "string"
+                ) {
+                    thinking += p.thinking;
+                } else if (
+                    (p.type === "thinking" || p.type === "reasoning") &&
+                    typeof p.reasoning === "string"
+                ) {
+                    thinking += p.reasoning;
+                } else if (p.type === "text" && typeof p.text === "string") {
+                    text += p.text;
+                }
+            }
+        }
+    }
+
+    return { text, thinking };
+}
+
+/**
+ * Stateful parser that separates `<think>...</think>` blocks from regular
+ * response tokens across arbitrary SSE chunk boundaries.
+ */
+function createThinkTagSplitter(
+    onThinking: (text: string) => void,
+    onToken: (text: string) => void,
+) {
+    let inThink = false;
+    let buffer = "";
+
+    const OPEN_TAG = "<think>";
+    const CLOSE_TAG = "</think>";
+
+    function trailingPartialMatch(str: string, tag: string): number {
+        const maxCheck = Math.min(str.length, tag.length - 1);
+        for (let len = maxCheck; len > 0; len--) {
+            if (str.endsWith(tag.slice(0, len))) {
+                return len;
+            }
+        }
+        return 0;
+    }
+
+    function push(chunk: string) {
+        if (!chunk) return;
+        buffer += chunk;
+
+        while (buffer.length > 0) {
+            const tag = inThink ? CLOSE_TAG : OPEN_TAG;
+            const idx = buffer.indexOf(tag);
+
+            if (idx !== -1) {
+                const before = buffer.slice(0, idx);
+                if (before) {
+                    if (inThink) onThinking(before);
+                    else onToken(before);
+                }
+                buffer = buffer.slice(idx + tag.length);
+                inThink = !inThink;
+                continue;
+            }
+
+            const partial = trailingPartialMatch(buffer, tag);
+            const safeEnd = buffer.length - partial;
+            if (safeEnd > 0) {
+                const safe = buffer.slice(0, safeEnd);
+                if (inThink) onThinking(safe);
+                else onToken(safe);
+                buffer = buffer.slice(safeEnd);
+            }
+            break;
+        }
+    }
+
+    function flush() {
+        if (!buffer) return;
+        if (inThink) onThinking(buffer);
+        else onToken(buffer);
+        buffer = "";
+    }
+
+    return { push, flush };
 }
 
 export async function POST(req: NextRequest) {
@@ -61,7 +185,8 @@ export async function POST(req: NextRequest) {
 
     const conversationId = await getOrCreateConversation(playlistId, user.id);
 
-    const lcMessages = messages.map((m) =>
+    const trimmedMessages = trimHistory(messages);
+    const lcMessages = trimmedMessages.map((m) =>
         m.role === "user"
             ? new HumanMessage(m.content)
             : new AIMessage(m.content),
@@ -99,19 +224,29 @@ export async function POST(req: NextRequest) {
                     },
                 );
 
+                const splitter = createThinkTagSplitter(
+                    (thinking) => sendEvent({ type: "thinking", content: thinking }),
+                    (token) => sendEvent({ type: "token", content: token }),
+                );
+
                 for await (const event of eventStream) {
                     if (event.event === "on_tool_start") {
+                        splitter.flush();
                         sendEvent({ type: "tool_start", tool: event.name });
                     } else if (event.event === "on_chat_model_stream") {
-                        const chunkText = extractTextContent(
-                            event.data?.chunk?.content,
+                        const { text, thinking } = extractChunkParts(
+                            event.data?.chunk,
                         );
-                        if (chunkText) {
-                            sendEvent({ type: "token", content: chunkText });
+                        if (thinking) {
+                            sendEvent({ type: "thinking", content: thinking });
+                        }
+                        if (text) {
+                            splitter.push(text);
                         }
                     }
                 }
 
+                splitter.flush();
                 sendEvent({ type: "done", conversationId });
             } catch (err) {
                 console.error("[PredAI] Stream error:", err);
