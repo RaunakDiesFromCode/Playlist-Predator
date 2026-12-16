@@ -94,11 +94,11 @@ export default function SidebarItem({
     const item = (
         <div
             className={cn(
-                "group my-1 flex w-full min-w-0 items-center justify-start overflow-hidden rounded-none border border-transparent py-2 text-sm transition-colors",
+                "group my-1 flex w-full min-w-0 items-center justify-start overflow-hidden shape-rect-md border border-transparent py-2 text-sm transition-[transform,colors] duration-150 ease-out active:scale-[0.98]",
                 collapsed ? "px-2" : "gap-3 px-3",
                 active
                     ? "border-primary/20 bg-primary/10 font-medium text-foreground"
-                    : "text-muted-foreground hover:border-border hover:bg-muted/60 hover:text-foreground",
+                    : "text-muted-foreground hover:border-border/70 hover:bg-muted/60 hover:text-foreground",
             )}
         >
             <Link
@@ -109,7 +109,7 @@ export default function SidebarItem({
             >
                 <span
                     className={cn(
-                        "flex h-7 w-7 shrink-0 items-center justify-center rounded-none text-[11px] font-semibold transition-colors",
+                        "flex h-7 w-7 shrink-0 items-center justify-center shape-rect-sm text-[11px] font-semibold transition-colors",
                         active
                             ? "bg-primary text-primary-foreground"
                             : "bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary",
@@ -134,7 +134,7 @@ export default function SidebarItem({
                     <DropdownMenuTrigger asChild>
                         <button
                             type="button"
-                            className="shrink-0 p-1.5 text-muted-foreground opacity-100 md:opacity-0 transition-opacity hover:text-foreground md:group-hover:opacity-100 md:group-focus-within:opacity-100 focus:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                            className="shrink-0 shape-rect-sm p-1.5 text-muted-foreground opacity-100 md:opacity-0 transition-opacity hover:text-foreground md:group-hover:opacity-100 md:group-focus-within:opacity-100 focus:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                             aria-label="Playlist actions"
                             onClick={(e) => e.stopPropagation()}
                         >

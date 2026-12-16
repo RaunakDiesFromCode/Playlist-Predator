@@ -69,7 +69,7 @@ function formatDescription(raw: string, onSeek: (seconds: number) => void) {
                     key={`${lineIdx}-ts-${matchStart}`}
                     type="button"
                     onClick={() => onSeek(seconds)}
-                    className="text-blue-500 hover:underline cursor-pointer"
+                    className="font-mono text-primary underline underline-offset-2 decoration-primary/40 hover:decoration-primary cursor-pointer"
                 >
                     {m[1]}
                 </button>,
@@ -105,7 +105,7 @@ function linkifyUrls(text: string, keyPrefix: string): (string | JSX.Element)[] 
                 href={m[0]}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-500 hover:underline break-all"
+                className="text-primary underline underline-offset-2 decoration-primary/40 hover:decoration-primary break-all"
             >
                 {m[0]}
             </a>,
@@ -209,7 +209,7 @@ export default function Player({ video, videos, onClose, onNavigate }: PlayerPro
                                         <button
                                             type="button"
                                             onClick={() => setShowDescription(false)}
-                                            className="inline-flex items-center justify-center rounded-none p-1 hover:bg-muted transition-colors"
+                                            className="inline-flex items-center justify-center rounded-xl p-1 hover:bg-muted transition-colors"
                                         >
                                             <X className="h-3.5 w-3.5" />
                                         </button>
@@ -247,7 +247,7 @@ export default function Player({ video, videos, onClose, onNavigate }: PlayerPro
                                                 type="button"
                                                 disabled={isFirst}
                                                 onClick={() => !isFirst && onNavigate(videos[currentIndex - 1])}
-                                                className="inline-flex items-center justify-center rounded-none border border-border bg-background p-1.5 hover:bg-muted transition-colors disabled:opacity-50 disabled:pointer-events-none"
+                                                className="inline-flex items-center justify-center rounded-xl border border-border bg-background p-1.5 hover:bg-muted transition-colors disabled:opacity-50 disabled:pointer-events-none"
                                             >
                                                 <ChevronLeft className="h-4 w-4" />
                                             </button>
@@ -261,7 +261,7 @@ export default function Player({ video, videos, onClose, onNavigate }: PlayerPro
                                                 type="button"
                                                 disabled={isLast}
                                                 onClick={() => !isLast && onNavigate(videos[currentIndex + 1])}
-                                                className="inline-flex items-center justify-center rounded-none border border-border bg-background p-1.5 hover:bg-muted transition-colors disabled:opacity-50 disabled:pointer-events-none"
+                                                className="inline-flex items-center justify-center rounded-xl border border-border bg-background p-1.5 hover:bg-muted transition-colors disabled:opacity-50 disabled:pointer-events-none"
                                             >
                                                 <ChevronRight className="h-4 w-4" />
                                             </button>
@@ -276,7 +276,7 @@ export default function Player({ video, videos, onClose, onNavigate }: PlayerPro
                                                 disabled={!hasDescription}
                                                 onClick={() => setShowDescription((v) => !v)}
                                                 className={cn(
-                                                    "inline-flex items-center justify-center rounded-none border border-border bg-background p-1.5 hover:bg-muted transition-colors disabled:opacity-50 disabled:pointer-events-none",
+                                                    "inline-flex items-center justify-center rounded-xl border border-border bg-background p-1.5 hover:bg-muted transition-colors disabled:opacity-50 disabled:pointer-events-none",
                                                     showDescription && "bg-muted",
                                                 )}
                                             >
@@ -294,7 +294,7 @@ export default function Player({ video, videos, onClose, onNavigate }: PlayerPro
                                                 href={getYouTubeWatchUrl(displayed)}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center justify-center rounded-none border border-border bg-background p-1.5 hover:bg-muted transition-colors"
+                                                className="inline-flex items-center justify-center rounded-xl border border-border bg-background p-1.5 hover:bg-muted transition-colors"
                                             >
                                                 <ExternalLink className="h-4 w-4" />
                                             </a>
@@ -307,7 +307,7 @@ export default function Player({ video, videos, onClose, onNavigate }: PlayerPro
                                             <button
                                                 type="button"
                                                 onClick={onClose}
-                                                className="inline-flex items-center justify-center rounded-none border border-border bg-background p-1.5 hover:bg-muted transition-colors"
+                                                className="inline-flex items-center justify-center rounded-xl border border-border bg-background p-1.5 hover:bg-muted transition-colors"
                                             >
                                                 <X className="h-4 w-4" />
                                             </button>

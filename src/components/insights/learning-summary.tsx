@@ -24,7 +24,7 @@ export function LearningSummary({ data }: LearningSummaryProps) {
                     </p>
                 ) : (
                     <div className="space-y-3">
-                        <div className="rounded-none border border-l-4 border-l-emerald-500 p-4">
+                        <div className="rounded-xl border border-l-4 border-l-emerald-500 p-4">
                             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                                 Top Playlist
                             </p>
@@ -39,7 +39,7 @@ export function LearningSummary({ data }: LearningSummaryProps) {
                             </p>
                         </div>
 
-                        <div className="rounded-none border border-l-4 border-l-amber-500 p-4">
+                        <div className="rounded-xl border border-l-4 border-l-amber-500 p-4">
                             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                                 Most Active
                             </p>
@@ -54,7 +54,7 @@ export function LearningSummary({ data }: LearningSummaryProps) {
                             </p>
                         </div>
 
-                        <div className="rounded-none border border-l-4 border-l-muted-foreground/40 p-4">
+                        <div className="rounded-xl border border-l-4 border-l-muted-foreground/40 p-4">
                             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                                 Overall Completion
                             </p>

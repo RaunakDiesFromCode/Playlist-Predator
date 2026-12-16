@@ -60,7 +60,7 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
 
     return (
         <nav
-            className="sticky top-0 z-50 border-b border-border bg-background"
+            className="sticky top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-xl backdrop-saturate-180"
             aria-label="Main"
         >
             {/* padding for iOS safe area (notch) */}
@@ -87,7 +87,7 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
                     <Link
                         id="tour-brand"
                         href="/"
-                        className="flex items-center gap-2 font-semibold text-sm sm:text-base md:text-lg truncate"
+                        className="flex items-center gap-2 font-semibold tracking-tight text-sm sm:text-base md:text-lg truncate"
                     >
                         {/* Image is decorative — link text already labels it */}
                         <Image
@@ -96,7 +96,7 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
                             aria-hidden="true"
                             width={32}
                             height={32}
-                            className="h-7 w-7 md:h-8 md:w-8 shrink-0 rounded"
+                            className="h-7 w-7 md:h-8 md:w-8 shrink-0 shape-squircle-md"
                         />
                         <span className="truncate">Playlist Predator</span>
                     </Link>
@@ -210,11 +210,11 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
                                     onClick={handleStartTour}
                                     aria-label="Start application tour"
                                     title="Start application tour"
-                                    className="h-9 w-9 text-muted-foreground hover:text-foreground"
+                                    className="h-9 w-9 shape-circle text-muted-foreground hover:text-foreground"
                                 >
                                     <Compass className="h-4 w-4" />
                                 </Button>
-                                <ThemeToggle variant="button" className="h-9 w-9 text-muted-foreground hover:text-foreground" />
+                                <ThemeToggle variant="button" className="h-9 w-9 shape-circle text-muted-foreground hover:text-foreground" />
                                 <Button asChild variant="outline" size="sm" className="h-9 px-3">
                                     <Link href="/login">Login</Link>
                                 </Button>

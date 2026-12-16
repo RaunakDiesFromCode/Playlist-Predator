@@ -89,9 +89,9 @@ export default function JoinClient({ token }: JoinClientProps) {
     if (authLoading || joining) {
         return (
             <div className="flex min-h-[60dvh] items-center justify-center p-4">
-                <Card className="w-full max-w-md rounded-none border border-border">
+                <Card className="w-full max-w-md shape-rect-lg border border-border">
                     <CardHeader className="text-center">
-                        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-none bg-primary/10 text-primary">
+                        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center shape-squircle bg-primary/10 text-primary">
                             <Loader2 className="h-6 w-6 animate-spin" />
                         </div>
                         <CardTitle className="text-lg">
@@ -111,9 +111,9 @@ export default function JoinClient({ token }: JoinClientProps) {
 
         return (
             <div className="flex min-h-[60dvh] items-center justify-center p-4">
-                <Card className="w-full max-w-md rounded-none border border-border">
+                <Card className="w-full max-w-md shape-rect-lg border border-border">
                     <CardHeader className="text-center">
-                        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-none bg-primary/10 text-primary">
+                        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center shape-squircle bg-primary/10 text-primary">
                             <Users className="h-6 w-6" />
                         </div>
                         <CardTitle className="text-xl">
@@ -133,7 +133,7 @@ export default function JoinClient({ token }: JoinClientProps) {
                         </p>
 
                         <div className="flex flex-col gap-2 pt-2">
-                            <Button asChild className="w-full rounded-none">
+                            <Button asChild className="w-full rounded-xl">
                                 <Link href={`/login?redirect=${redirectParam}`}>
                                     <LogIn className="mr-2 h-4 w-4" />
                                     Login to Join Crew
@@ -143,7 +143,7 @@ export default function JoinClient({ token }: JoinClientProps) {
                             <Button
                                 asChild
                                 variant="outline"
-                                className="w-full rounded-none"
+                                className="w-full rounded-xl"
                             >
                                 <Link
                                     href={`/register?redirect=${redirectParam}`}
@@ -161,9 +161,9 @@ export default function JoinClient({ token }: JoinClientProps) {
     if (error) {
         return (
             <div className="flex min-h-[60dvh] items-center justify-center p-4">
-                <Card className="w-full max-w-md rounded-none border border-border">
+                <Card className="w-full max-w-md shape-rect-lg border border-border">
                     <CardHeader className="text-center">
-                        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-none bg-destructive/10 text-destructive">
+                        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center shape-squircle bg-destructive/10 text-destructive">
                             <AlertCircle className="h-6 w-6" />
                         </div>
                         <CardTitle className="text-xl">
@@ -178,7 +178,7 @@ export default function JoinClient({ token }: JoinClientProps) {
                             or disabled by the Crew owner.
                         </p>
 
-                        <Button asChild className="w-full rounded-none">
+                        <Button asChild className="w-full rounded-xl">
                             <Link href="/">Return to Home</Link>
                         </Button>
                     </CardContent>

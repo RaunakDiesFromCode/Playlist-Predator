@@ -185,7 +185,7 @@ const PlaylistVideoCardInner = ({
                         type="button"
                         onClick={handleClick}
                         aria-label={`Play ${video.title}`}
-                        className="relative w-full aspect-video overflow-hidden rounded-none bg-black/10 text-left cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                        className="relative w-full aspect-video overflow-hidden shape-rect-sm bg-black/10 text-left cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                     >
                         <Image
                             src={video.thumbnail}
@@ -198,7 +198,7 @@ const PlaylistVideoCardInner = ({
                                 isDimmed && "opacity-70 group-hover:opacity-100",
                             )}
                         />
-                        <span className="absolute bottom-1 left-1 rounded-none bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-white">
+                        <span className="absolute bottom-1 left-1 shape-rect-xs bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-white">
                             {serialNumber}
                         </span>
                     </button>
@@ -222,7 +222,7 @@ const PlaylistVideoCardInner = ({
                                                         <TooltipTrigger asChild>
                                                             <Avatar
                                                                 className={cn(
-                                                                    "h-[18px] w-[18px] shrink-0 rounded-none border select-none transition-colors",
+                                                                    "h-[18px] w-[18px] shrink-0 shape-circle border select-none transition-colors",
                                                                     isSelf
                                                                         ? "border-emerald-500/70 ring-1 ring-emerald-500/30"
                                                                         : "border-border",
@@ -239,7 +239,7 @@ const PlaylistVideoCardInner = ({
                                                                 />
                                                                 <AvatarFallback
                                                                     className={cn(
-                                                                        "rounded-none font-bold text-[9px]",
+                                                                        "shape-circle font-bold text-[9px]",
                                                                         isSelf
                                                                             ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
                                                                             : "bg-muted text-foreground/80",
@@ -255,7 +255,7 @@ const PlaylistVideoCardInner = ({
                                                         </TooltipTrigger>
                                                         <TooltipContent
                                                             side="bottom"
-                                                            className="rounded-none text-[11px] py-1 px-2 font-sans"
+                                                            className="shape-rect-sm text-[11px] py-1 px-2 font-sans"
                                                         >
                                                             <span>
                                                                 {member.name}
@@ -271,14 +271,14 @@ const PlaylistVideoCardInner = ({
                                                 <Tooltip>
                                                     <TooltipTrigger asChild>
                                                         <div
-                                                            className="flex h-[18px] px-1 shrink-0 items-center justify-center rounded-none border border-primary/40 bg-primary/10 font-bold text-[9px] text-primary select-none hover:bg-primary/20 transition-colors"
+                                                            className="flex h-[18px] px-1.5 shrink-0 items-center justify-center shape-capsule border border-primary/40 bg-primary/10 font-bold text-[9px] text-primary select-none hover:bg-primary/20 transition-colors"
                                                         >
                                                             +{hiddenCount}
                                                         </div>
                                                     </TooltipTrigger>
                                                     <TooltipContent
                                                         side="bottom"
-                                                        className="rounded-none text-[11px] py-1 px-2 font-sans"
+                                                        className="rounded-xl text-[11px] py-1 px-2 font-sans"
                                                     >
                                                         <span>
                                                             +{hiddenCount} more crew {hiddenCount === 1 ? "member" : "members"}
@@ -291,13 +291,13 @@ const PlaylistVideoCardInner = ({
 
                                 <DropdownMenuContent
                                     align="start"
-                                    className="w-56 rounded-none p-2 space-y-1.5"
+                                    className="w-56 shape-rect-md p-2 space-y-1.5"
                                 >
                                     <div className="flex items-center justify-between px-1 text-xs font-semibold text-foreground">
                                         <span>Completed by Crew</span>
                                         <Badge
                                             variant="secondary"
-                                            className="rounded-none px-1.5 py-0 text-[10px]"
+                                            className="shape-capsule px-1.5 py-0 text-[10px]"
                                         >
                                             {completedCrew.length}
                                         </Badge>
@@ -315,12 +315,12 @@ const PlaylistVideoCardInner = ({
                                             return (
                                                 <div
                                                     key={member.userId}
-                                                    className="flex items-center justify-between gap-2 px-1.5 py-1 text-xs bg-muted/40 rounded-none border border-border/50"
+                                                    className="flex items-center justify-between gap-2 px-1.5 py-1 text-xs bg-muted/40 shape-rect-sm border border-border/50"
                                                 >
                                                     <div className="flex items-center gap-2 min-w-0">
                                                         <Avatar
                                                             className={cn(
-                                                                "h-5 w-5 shrink-0 rounded-none border",
+                                                                "h-5 w-5 shrink-0 shape-circle border",
                                                                 isSelf
                                                                     ? "border-emerald-500/70"
                                                                     : "border-border",
@@ -335,7 +335,7 @@ const PlaylistVideoCardInner = ({
                                                             />
                                                             <AvatarFallback
                                                                 className={cn(
-                                                                    "rounded-none font-bold text-[10px]",
+                                                                    "shape-circle font-bold text-[10px]",
                                                                     isSelf
                                                                         ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
                                                                         : "bg-muted",

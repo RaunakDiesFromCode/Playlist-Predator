@@ -60,10 +60,10 @@ function PlaylistPageSkeleton() {
     return (
         <div className="flex gap-4 p-4">
             <div className="w-full h-[calc(100dvh-6rem)] overflow-hidden space-y-4">
-                <Skeleton className="h-64 w-full rounded-none" />
+                <Skeleton className="h-64 w-full shape-rect-lg" />
                 {Array.from({ length: 6 }).map((_, i) => (
                     <div key={i} className="flex gap-4 items-center">
-                        <Skeleton className="h-20 w-32 rounded-none" />
+                        <Skeleton className="h-20 w-32 shape-rect-sm" />
                         <div className="flex-1 space-y-2">
                             <Skeleton className="h-4 w-3/4" />
                             <Skeleton className="h-4 w-1/2" />
@@ -74,9 +74,9 @@ function PlaylistPageSkeleton() {
 
             <div className="w-full h-[calc(100dvh-6rem)] md:block hidden overflow-y-auto space-y-4">
                 <Skeleton className="h-8 w-1/3" />
-                <Skeleton className="h-24 w-full rounded-none" />
-                <Skeleton className="h-24 w-full rounded-none" />
-                <Skeleton className="h-24 w-full rounded-none" />
+                <Skeleton className="h-24 w-full shape-rect-lg" />
+                <Skeleton className="h-24 w-full shape-rect-lg" />
+                <Skeleton className="h-24 w-full shape-rect-lg" />
             </div>
         </div>
     );
@@ -630,22 +630,22 @@ export default function PlaylistClient({
     if (!summary || !playlist) return null;
 
     const RightPannel = (
-        <div className="rounded-none border border-border h-full flex flex-col min-w-0 overflow-hidden">
+        <div className="shape-rect-lg border border-border/70 h-full flex flex-col min-w-0 overflow-hidden bg-card/40">
             {/* Tab bar */}
             <div
                 role="tablist"
                 aria-label="Playlist workspace panels"
-                className="w-full sticky top-0 z-10 bg-background flex items-center overflow-x-auto scrollbar-none rounded-none border-b border-border"
+                className="w-full sticky top-0 z-10 bg-background/80 backdrop-blur-xl backdrop-saturate-180 flex items-center gap-1 p-1.5 overflow-x-auto scrollbar-none border-b border-border/60"
             >
                 <button
                     type="button"
                     role="tab"
                     aria-selected={activeTab === "overview"}
                     onClick={() => setActiveTab("overview")}
-                    className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-none px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
+                    className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap shape-rect-sm px-3 py-1.5 text-xs sm:text-sm font-medium transition-[transform,colors] duration-150 ease-out active:scale-[0.97] ${
                         activeTab === "overview"
-                            ? "bg-primary text-primary-foreground"
-                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                            ? "bg-primary text-primary-foreground shadow-xs"
+                            : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                     }`}
                 >
                     <span className="flex items-center gap-1.5">
@@ -657,10 +657,10 @@ export default function PlaylistClient({
                     role="tab"
                     aria-selected={activeTab === "PredAI"}
                     onClick={() => setActiveTab("PredAI")}
-                    className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-none px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
+                    className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap shape-rect-sm px-3 py-1.5 text-xs sm:text-sm font-medium transition-[transform,colors] duration-150 ease-out active:scale-[0.97] ${
                         activeTab === "PredAI"
-                            ? "bg-primary text-primary-foreground"
-                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                            ? "bg-primary text-primary-foreground shadow-xs"
+                            : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                     }`}
                 >
                     <span className="flex items-center gap-1.5">
@@ -672,10 +672,10 @@ export default function PlaylistClient({
                     role="tab"
                     aria-selected={activeTab === "Crew"}
                     onClick={() => setActiveTab("Crew")}
-                    className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-none px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
+                    className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap shape-rect-sm px-3 py-1.5 text-xs sm:text-sm font-medium transition-[transform,colors] duration-150 ease-out active:scale-[0.97] ${
                         activeTab === "Crew"
-                            ? "bg-primary text-primary-foreground"
-                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                            ? "bg-primary text-primary-foreground shadow-xs"
+                            : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                     }`}
                 >
                     <span className="flex items-center gap-1.5">
@@ -729,7 +729,7 @@ export default function PlaylistClient({
                         </p>
                         <Link
                             href="/login"
-                            className="mt-2 inline-flex items-center gap-2 rounded-none bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+                            className="mt-2 inline-flex items-center gap-2 shape-rect-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-[transform,opacity] duration-150 active:scale-[0.97] hover:opacity-90"
                         >
                             <LogIn className="h-4 w-4" />
                             Sign In
@@ -830,11 +830,11 @@ export default function PlaylistClient({
             </div>
 
             <Drawer>
-                <DrawerTrigger className="w-full min-h-11 rounded-none bg-primary text-primary-foreground py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-sm font-medium transition-colors hover:bg-primary/90">
+                <DrawerTrigger className="w-full min-h-11 shape-rect-lg bg-primary text-primary-foreground py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-sm font-medium transition-[transform,colors] duration-150 active:scale-[0.98] hover:bg-primary/90">
                     View Playlist Analysis
                 </DrawerTrigger>
 
-                <DrawerContent className="max-h-[85dvh] rounded-none">
+                <DrawerContent className="max-h-[85dvh] rounded-t-[16px]">
                     <DrawerHeader className="pb-2">
                         <DrawerTitle>Playlist Analysis</DrawerTitle>
                     </DrawerHeader>

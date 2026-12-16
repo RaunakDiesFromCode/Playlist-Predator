@@ -326,9 +326,9 @@ export default function PlaylistFriendsTab({
     if (authLoading || (initialLoading && !lobby)) {
         return (
             <div className="space-y-4 p-4">
-                <Skeleton className="h-28 w-full rounded-none" />
-                <Skeleton className="h-40 w-full rounded-none" />
-                <Skeleton className="h-40 w-full rounded-none" />
+                <Skeleton className="h-28 w-full rounded-xl" />
+                <Skeleton className="h-40 w-full rounded-xl" />
+                <Skeleton className="h-40 w-full rounded-xl" />
             </div>
         );
     }
@@ -336,7 +336,7 @@ export default function PlaylistFriendsTab({
     if (!user) {
         return (
             <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-none border border-border bg-muted">
+                <div className="flex h-16 w-16 items-center justify-center rounded-xl border border-border bg-muted">
                     <Users className="h-8 w-8 text-muted-foreground" />
                 </div>
 
@@ -347,7 +347,7 @@ export default function PlaylistFriendsTab({
                     a shared Crew, and track progress together.
                 </p>
 
-                <Button asChild className="mt-2 rounded-none">
+                <Button asChild className="mt-2 rounded-xl">
                     <Link href={`/login?redirect=/${playlistId}?tab=Crew`}>
                         <LogIn className="mr-2 h-4 w-4" />
                         Sign In to Join Crew
@@ -360,14 +360,14 @@ export default function PlaylistFriendsTab({
     if (error) {
         return (
             <div className="p-4 space-y-4">
-                <div className="rounded-none border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
+                <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
                     <p className="font-semibold">Unable to load Crew</p>
                     <p className="mt-1 text-xs">{error}</p>
                 </div>
                 <Button
                     variant="outline"
                     onClick={() => void loadLobby(true)}
-                    className="rounded-none"
+                    className="rounded-xl"
                 >
                     Retry
                 </Button>
@@ -408,7 +408,7 @@ export default function PlaylistFriendsTab({
         <div className="flex flex-col gap-4 p-3 overflow-y-auto">
             {/* Invite Link Card */}
             {inviteUrl && (
-                <Card className="rounded-none border border-border shadow-none">
+                <Card className="shape-rect-lg border border-border shadow-none">
                     <CardHeader className="p-3 pb-2">
                         <div className="flex items-center justify-between">
                             <CardTitle className="text-sm font-semibold flex items-center gap-1.5">
@@ -418,7 +418,7 @@ export default function PlaylistFriendsTab({
                             {lobby?.isOwner && (
                                 <Badge
                                     variant="outline"
-                                    className="rounded-none text-xs"
+                                    className="rounded-xl text-xs"
                                 >
                                     <Shield className="mr-1 h-3 w-3 text-primary" />
                                     Owner
@@ -437,13 +437,13 @@ export default function PlaylistFriendsTab({
                             <Input
                                 readOnly
                                 value={inviteUrl}
-                                className="h-9 flex-1 min-w-0 rounded-none bg-muted/40 font-mono text-xs"
+                                className="h-9 flex-1 min-w-0 rounded-xl bg-muted/40 font-mono text-xs"
                             />
 
                             <Button
                                 size="sm"
                                 onClick={handleCopyInvite}
-                                className="rounded-none shrink-0"
+                                className="rounded-xl shrink-0"
                             >
                                 {copied ? (
                                     <>
@@ -471,7 +471,7 @@ export default function PlaylistFriendsTab({
                                             variant="ghost"
                                             size="sm"
                                             disabled={regenerating}
-                                            className="h-7 rounded-none text-xs text-muted-foreground hover:text-foreground"
+                                            className="h-7 rounded-xl text-xs text-muted-foreground hover:text-foreground"
                                         >
                                             <RefreshCw
                                                 className={`mr-1 h-3 w-3 ${
@@ -483,7 +483,7 @@ export default function PlaylistFriendsTab({
                                             Regenerate Link
                                         </Button>
                                     </AlertDialogTrigger>
-                                    <AlertDialogContent className="rounded-none">
+                                    <AlertDialogContent className="rounded-2xl">
                                         <AlertDialogHeader>
                                             <AlertDialogTitle>
                                                 Regenerate Invite Link?
@@ -497,14 +497,14 @@ export default function PlaylistFriendsTab({
                                             </AlertDialogDescription>
                                         </AlertDialogHeader>
                                         <AlertDialogFooter>
-                                            <AlertDialogCancel className="rounded-none">
+                                            <AlertDialogCancel className="rounded-xl">
                                                 Cancel
                                             </AlertDialogCancel>
                                             <AlertDialogAction
                                                 onClick={() =>
                                                     void handleRegenerateInvite()
                                                 }
-                                                className="rounded-none"
+                                                className="rounded-xl"
                                             >
                                                 Regenerate
                                             </AlertDialogAction>
@@ -518,7 +518,7 @@ export default function PlaylistFriendsTab({
             )}
 
             {/* Crew Roster Card */}
-            <Card className="rounded-none border border-border shadow-none">
+            <Card className="shape-rect-lg border border-border shadow-none">
                 <CardHeader className="p-3 pb-2">
                     <div className="flex items-center justify-between">
                         <CardTitle className="text-sm font-semibold flex items-center gap-1.5">
@@ -532,7 +532,7 @@ export default function PlaylistFriendsTab({
                                 size="sm"
                                 disabled={isRefreshing}
                                 onClick={() => void handleManualRefresh()}
-                                className="h-7 rounded-none px-2 text-xs text-muted-foreground hover:text-foreground"
+                                className="h-7 rounded-xl px-2 text-xs text-muted-foreground hover:text-foreground"
                                 aria-label="Refresh Crew progress"
                             >
                                 <RefreshCw
@@ -550,13 +550,13 @@ export default function PlaylistFriendsTab({
                                             variant="outline"
                                             size="sm"
                                             disabled={leaving}
-                                            className="h-7 rounded-none text-xs text-destructive hover:bg-destructive/10"
+                                            className="h-7 rounded-xl text-xs text-destructive hover:bg-destructive/10"
                                         >
                                             <LogOut className="mr-1 h-3 w-3" />
                                             Leave Crew
                                         </Button>
                                     </AlertDialogTrigger>
-                                    <AlertDialogContent className="rounded-none">
+                                    <AlertDialogContent className="rounded-2xl">
                                         <AlertDialogHeader>
                                             <AlertDialogTitle>
                                                 Leave Study Crew?
@@ -568,14 +568,14 @@ export default function PlaylistFriendsTab({
                                             </AlertDialogDescription>
                                         </AlertDialogHeader>
                                         <AlertDialogFooter>
-                                            <AlertDialogCancel className="rounded-none">
+                                            <AlertDialogCancel className="rounded-xl">
                                                 Cancel
                                             </AlertDialogCancel>
                                             <AlertDialogAction
                                                 onClick={() =>
                                                     void handleLeaveLobby()
                                                 }
-                                                className="rounded-none bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                                className="rounded-xl bg-destructive text-destructive-foreground hover:bg-destructive/90"
                                             >
                                                 Leave Crew
                                             </AlertDialogAction>
@@ -602,11 +602,11 @@ export default function PlaylistFriendsTab({
                         return (
                             <div
                                 key={member.userId}
-                                className="rounded-none border border-border p-3 space-y-2 bg-card/60"
+                                className="shape-rect-md border border-border p-3 space-y-2 bg-card/60"
                             >
                                 <div className="flex items-center justify-between gap-2">
                                     <div className="flex items-center gap-2 min-w-0">
-                                        <Avatar className="h-7 w-7 shrink-0 rounded-none border border-border">
+                                        <Avatar className="h-7 w-7 shrink-0 shape-circle border border-border">
                                             <AvatarImage
                                                 src={
                                                     member.avatarUrl ||
@@ -617,7 +617,7 @@ export default function PlaylistFriendsTab({
                                                 alt={member.name}
                                                 className="object-cover"
                                             />
-                                            <AvatarFallback className="rounded-none font-bold text-xs bg-muted">
+                                            <AvatarFallback className="shape-circle font-bold text-xs bg-muted">
                                                 {member.name
                                                     .charAt(0)
                                                     .toUpperCase()}
@@ -632,7 +632,7 @@ export default function PlaylistFriendsTab({
                                             {isSelf && (
                                                 <Badge
                                                     variant="secondary"
-                                                    className="rounded-none px-1.5 py-0 text-[10px]"
+                                                    className="shape-capsule px-1.5 py-0 text-[10px]"
                                                 >
                                                     You
                                                 </Badge>
@@ -641,14 +641,14 @@ export default function PlaylistFriendsTab({
                                             {isMemberOwner ? (
                                                 <Badge
                                                     variant="outline"
-                                                    className="rounded-none px-1.5 py-0 text-[10px] text-primary border-primary/30"
+                                                    className="shape-capsule px-1.5 py-0 text-[10px] text-primary border-primary/30"
                                                 >
                                                     Host
                                                 </Badge>
                                             ) : (
                                                 <Badge
                                                     variant="outline"
-                                                    className="rounded-none px-1.5 py-0 text-[10px] text-muted-foreground"
+                                                    className="shape-capsule px-1.5 py-0 text-[10px] text-muted-foreground"
                                                 >
                                                     Member
                                                 </Badge>
@@ -666,13 +666,13 @@ export default function PlaylistFriendsTab({
                                                         kickingUserId ===
                                                         member.userId
                                                     }
-                                                    className="h-7 w-7 rounded-none text-muted-foreground hover:text-destructive"
+                                                    className="h-7 w-7 rounded-xl text-muted-foreground hover:text-destructive"
                                                     aria-label={`Remove ${member.name}`}
                                                 >
                                                     <UserX className="h-3.5 w-3.5" />
                                                 </Button>
                                             </AlertDialogTrigger>
-                                            <AlertDialogContent className="rounded-none">
+                                            <AlertDialogContent className="rounded-2xl">
                                                 <AlertDialogHeader>
                                                     <AlertDialogTitle>
                                                         Remove {member.name}?
@@ -686,7 +686,7 @@ export default function PlaylistFriendsTab({
                                                     </AlertDialogDescription>
                                                 </AlertDialogHeader>
                                                 <AlertDialogFooter>
-                                                    <AlertDialogCancel className="rounded-none">
+                                                    <AlertDialogCancel className="rounded-xl">
                                                         Cancel
                                                     </AlertDialogCancel>
                                                     <AlertDialogAction
@@ -695,7 +695,7 @@ export default function PlaylistFriendsTab({
                                                                 member.userId,
                                                             )
                                                         }
-                                                        className="rounded-none bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                                        className="rounded-xl bg-destructive text-destructive-foreground hover:bg-destructive/90"
                                                     >
                                                         Remove from Crew
                                                     </AlertDialogAction>
@@ -721,7 +721,7 @@ export default function PlaylistFriendsTab({
 
                                     <Progress
                                         value={member.completionPercentage}
-                                        className="h-1.5 rounded-none"
+                                        className="h-1.5 rounded-full"
                                     />
                                 </div>
 

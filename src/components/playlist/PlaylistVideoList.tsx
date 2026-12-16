@@ -267,29 +267,31 @@ const PlaylistVideoList = ({
     if (videos.length === 0 || !playlistThumbnail) return null;
 
     return (
-        <div
-            ref={scrollRef}
-            className="flex h-full flex-col overflow-y-auto overflow-x-hidden overscroll-contain rounded-none border border-border"
-            onScroll={() => {
-                if (ticking.current) return;
-                ticking.current = true;
+        <div className="relative flex h-full flex-col overflow-hidden shape-rect-lg border border-border/70 bg-card/30">
+            <div
+                ref={scrollRef}
+                className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain"
+                onScroll={() => {
+                    if (ticking.current) return;
+                    ticking.current = true;
 
-                requestAnimationFrame(() => {
-                    const el = scrollRef.current;
-                    if (!el) {
+                    requestAnimationFrame(() => {
+                        const el = scrollRef.current;
+                        if (!el) {
+                            ticking.current = false;
+                            return;
+                        }
+
+                        const y = el.scrollTop;
+                        const blur = Math.min(y / 25, 12);
+
+                        el.style.setProperty("--blur", blur.toString());
                         ticking.current = false;
-                        return;
-                    }
-
-                    const y = el.scrollTop;
-                    const blur = Math.min(y / 25, 12);
-
-                    el.style.setProperty("--blur", blur.toString());
-                    ticking.current = false;
-                });
-            }}
-        >
-            <div className="sticky top-0 z-0">
+                    });
+                }}
+            >
+                <div className="flex min-h-full flex-col pb-32 lg:pb-20">
+                    <div className="sticky top-0 z-0">
                 <div className="relative h-55 w-full overflow-hidden md:h-70">
                     <Image
                         src={playlistThumbnail}
@@ -374,41 +376,48 @@ const PlaylistVideoList = ({
                                     setQuery("");
                                     setFilterStatus("ALL");
                                 }}
-                                className="inline-flex items-center border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted transition-colors"
+                                className="inline-flex items-center shape-rect-sm border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-[transform,colors] duration-150 active:scale-[0.97] hover:bg-muted"
                             >
                                 Reset filters
                             </button>
                         )}
                     </div>
                 )}
+                    </div>
+                </div>
             </div>
 
-            <div className="sticky bottom-0 z-20 mt-auto border-t border-border bg-background px-3 py-3">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-                    <div className="relative flex-1 lg:flex-2">
-                        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                        <Input
-                            id="tour-video-search"
-                            value={query}
-                            onChange={(e) => setQuery(e.target.value)}
-                            placeholder="Search by number, title, or channel"
-                            className="h-9 pl-9"
-                        />
-                    </div>
+            {/* Floating translucent search & filter/sort layer */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-background/85 via-background/35 to-transparent px-2.5 pb-2.5 pt-8 sm:px-3 sm:pb-3">
+                <div className="pointer-events-auto shape-rect-lg border border-border/60 bg-background/70 px-3 py-2.5 shadow-[0_8px_30px_rgba(0,0,0,0.12)] ring-1 ring-white/15 backdrop-blur-xl backdrop-saturate-180 dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)] dark:ring-white/10">
+                    <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
+                        <div className="relative flex-1 lg:flex-2">
+                            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                            <Input
+                                id="tour-video-search"
+                                value={query}
+                                onChange={(e) => setQuery(e.target.value)}
+                                placeholder="Search by number, title, or channel"
+                                className="h-9 shape-capsule border-border/60 bg-background/55 pl-9"
+                            />
+                        </div>
 
-                    <div className="grid grid-cols-2 gap-2 lg:w-70 lg:flex-none">
-                        <Select
-                            value={filterStatus}
-                            onValueChange={(value) =>
-                                setFilterStatus(value as "ALL" | VideoStatus)
-                            }
-                        >
-                            <SelectTrigger id="tour-video-filter" className="h-9 text-xs">
-                                <div className="flex items-center gap-2 min-w-0">
-                                    <Filter className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                                    <SelectValue placeholder="Filter" />
-                                </div>
-                            </SelectTrigger>
+                        <div className="grid grid-cols-2 gap-2 lg:w-70 lg:flex-none">
+                            <Select
+                                value={filterStatus}
+                                onValueChange={(value) =>
+                                    setFilterStatus(value as "ALL" | VideoStatus)
+                                }
+                            >
+                                <SelectTrigger
+                                    id="tour-video-filter"
+                                    className="h-9 shape-rect-sm border-border/60 bg-background/55 text-xs"
+                                >
+                                    <div className="flex items-center gap-2 min-w-0">
+                                        <Filter className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                                        <SelectValue placeholder="Filter" />
+                                    </div>
+                                </SelectTrigger>
                             <SelectContent>
                                 <SelectGroup>
                                     <SelectItem value="ALL">All</SelectItem>
@@ -428,7 +437,7 @@ const PlaylistVideoList = ({
                                 setSortBy(value as SortOption)
                             }
                         >
-                            <SelectTrigger className="h-9 text-xs">
+                            <SelectTrigger className="h-9 shape-rect-sm border-border/60 bg-background/55 text-xs">
                                 <div className="flex items-center gap-2 min-w-0">
                                     <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                                     <SelectValue placeholder="Sort" />
@@ -456,6 +465,7 @@ const PlaylistVideoList = ({
                                 </SelectGroup>
                             </SelectContent>
                         </Select>
+                        </div>
                     </div>
                 </div>
             </div>
