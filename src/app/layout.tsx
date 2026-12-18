@@ -11,13 +11,53 @@ const jetbrainsMono = JetBrains_Mono({
     variable: "--font-jetbrains-mono",
 });
 
+const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://predator.raunakm.xyz"
+).replace(/\/$/, "");
+
 export const metadata: Metadata = {
+    metadataBase: new URL(siteUrl),
     title: {
         default: "Playlist Predator",
         template: "%s | Playlist Predator",
     },
     description: "An app to manage and enhance your YouTube playlists.",
     applicationName: "Playlist Predator",
+    keywords: [
+        "Playlist Predator",
+        "YouTube playlist manager",
+        "YouTube playlist progress tracker",
+        "YouTube playlist analyzer",
+        "compare YouTube playlists",
+    ],
+    alternates: {
+        canonical: "./",
+    },
+    robots: {
+        index: true,
+        follow: true,
+    },
+    openGraph: {
+        type: "website",
+        url: siteUrl,
+        siteName: "Playlist Predator",
+        title: "Playlist Predator",
+        description:
+            "Analyze, organize, and track progress across YouTube playlists and videos.",
+        images: [
+            {
+                url: "/preview.png",
+                alt: "Playlist Predator",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Playlist Predator",
+        description:
+            "Analyze, organize, and track progress across YouTube playlists and videos.",
+        images: ["/preview.png"],
+    },
     manifest: "/manifest.webmanifest",
     icons: {
         icon: ["/favicon.ico"],
@@ -49,6 +89,22 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     const anniversary = isAnniversaryActive();
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: "Playlist Predator",
+        alternateName: "Predator",
+        applicationCategory: "MultimediaApplication",
+        operatingSystem: "Web",
+        url: siteUrl,
+        description:
+            "Analyze, organize, and track progress across YouTube playlists and videos.",
+        offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+        },
+    };
 
     return (
         <html
@@ -58,6 +114,10 @@ export default function RootLayout({
             className={`${jetbrainsMono.variable} font-sans antialiased${anniversary ? " anniversary" : ""}`}
         >
             <Body>
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+                />
                 <TopLoader />
                 {children}
                 <Analytics />
