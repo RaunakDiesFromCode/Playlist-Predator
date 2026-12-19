@@ -328,6 +328,93 @@ export default function HomeClient() {
                         </Tooltip>
                     </TooltipProvider>
                 </div>
+
+                <section
+                    aria-labelledby="features-heading"
+                    className="mt-10 border-t border-border pt-8 space-y-6"
+                >
+                    <div className="space-y-2 text-center">
+                        <h2
+                            id="features-heading"
+                            className="text-lg font-semibold tracking-tight"
+                        >
+                            Analyze, Organize, and Track Any YouTube Playlist
+                        </h2>
+                        <p className="text-sm text-muted-foreground">
+                            Playlist Predator turns unstructured YouTube courses,
+                            lecture series, and Watch Later queues into clear
+                            schedules with real duration math and progress
+                            tracking.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                        <div className="border border-border p-4 space-y-1.5">
+                            <h3 className="text-sm font-medium">
+                                Duration &amp; Speed Math
+                            </h3>
+                            <p className="text-xs text-muted-foreground leading-relaxed">
+                                See total playlist length, average video runtime,
+                                and exact completion times at 1x, 1.25x, 1.5x,
+                                1.75x, and 2x playback speeds.
+                            </p>
+                        </div>
+                        <div className="border border-border p-4 space-y-1.5">
+                            <h3 className="text-sm font-medium">
+                                Progress Tracking
+                            </h3>
+                            <p className="text-xs text-muted-foreground leading-relaxed">
+                                Check off watched videos or individual video
+                                chapters so you always know where you stopped and
+                                how much remains.
+                            </p>
+                        </div>
+                        <div className="border border-border p-4 space-y-1.5">
+                            <h3 className="text-sm font-medium">
+                                Side-by-Side Comparison
+                            </h3>
+                            <p className="text-xs text-muted-foreground leading-relaxed">
+                                Evaluate up to four playlists at once on{" "}
+                                <Link
+                                    href="/compare"
+                                    className="underline underline-offset-4 hover:text-foreground"
+                                >
+                                    Compare playlists
+                                </Link>{" "}
+                                before committing to a full course.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className="border border-border p-4 space-y-2">
+                        <h2 className="text-sm font-semibold">
+                            How Playlist Predator Works
+                        </h2>
+                        <p className="text-xs text-muted-foreground leading-relaxed">
+                            Paste any standard YouTube playlist URL (
+                            <code>youtube.com/playlist?list=...</code>), single
+                            video URL with chapters (
+                            <code>youtube.com/watch?v=...</code> or{" "}
+                            <code>youtu.be/...</code>), or raw ID into the input
+                            above. You can also{" "}
+                            <Link
+                                href="/compare"
+                                className="underline underline-offset-4 hover:text-foreground"
+                            >
+                                compare multiple playlists
+                            </Link>{" "}
+                            to pick the shortest or most comprehensive series,
+                            or{" "}
+                            <Link
+                                href="/insights"
+                                className="underline underline-offset-4 hover:text-foreground"
+                            >
+                                view your learning insights
+                            </Link>{" "}
+                            to monitor completion trends across saved playlists.
+                        </p>
+                    </div>
+                </section>
             </div>
         </main>
     );

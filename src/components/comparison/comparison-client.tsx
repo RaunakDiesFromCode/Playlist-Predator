@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AlertCircle, Loader2, Minus, Plus } from "lucide-react";
 
@@ -201,9 +202,9 @@ export default function ComparisonClient({
         <main className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 md:px-6">
             <Card id="tour-compare-card">
                 <CardHeader>
-                    <CardTitle className="text-xl">
-                        Compare playlists side by side
-                    </CardTitle>
+                    <h1 className="text-xl font-semibold leading-none tracking-tight">
+                        Compare YouTube Playlists Side by Side
+                    </h1>
                     <CardDescription>
                         Paste 2 to 4 playlist URLs or IDs to see total duration,
                         playback time at different speeds, and simple study-time
@@ -451,6 +452,65 @@ export default function ComparisonClient({
                     </Card>
                 </>
             ) : null}
+
+            <section
+                aria-labelledby="compare-guide-heading"
+                className="border border-border p-6 space-y-4"
+            >
+                <div className="space-y-1.5">
+                    <h2
+                        id="compare-guide-heading"
+                        className="text-base font-semibold tracking-tight"
+                    >
+                        What You Can Compare Across YouTube Playlists
+                    </h2>
+                    <p className="text-sm text-muted-foreground">
+                        When deciding between multiple tutorials, university
+                        lecture series, or coding bootcamps, Playlist Predator
+                        breaks down the real time commitment for each option.
+                    </p>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-3 text-sm">
+                    <div className="space-y-1">
+                        <h3 className="font-medium">Total &amp; Speed Runtime</h3>
+                        <p className="text-muted-foreground">
+                            Compare raw playlist length alongside adjusted watch
+                            times at 1.25x, 1.5x, 1.75x, and 2x speeds.
+                        </p>
+                    </div>
+                    <div className="space-y-1">
+                        <h3 className="font-medium">
+                            Video Count &amp; Pacing
+                        </h3>
+                        <p className="text-muted-foreground">
+                            Inspect total video counts and average episode
+                            length to see whether a series favors short lessons
+                            or deep-dive lectures.
+                        </p>
+                    </div>
+                    <div className="space-y-1">
+                        <h3 className="font-medium">Next Steps</h3>
+                        <p className="text-muted-foreground">
+                            Once you pick a playlist, open it on the{" "}
+                            <Link
+                                href="/"
+                                className="underline underline-offset-4 hover:text-foreground"
+                            >
+                                Playlist Analyzer
+                            </Link>{" "}
+                            to track chapters, or check{" "}
+                            <Link
+                                href="/insights"
+                                className="underline underline-offset-4 hover:text-foreground"
+                            >
+                                Insights
+                            </Link>{" "}
+                            for your overall completion stats.
+                        </p>
+                    </div>
+                </div>
+            </section>
         </main>
     );
 }

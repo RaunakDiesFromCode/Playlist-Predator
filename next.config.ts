@@ -23,6 +23,25 @@ const nextConfig: NextConfig = {
                 source: "/(.*)",
                 headers: [
                     {
+                        key: "Strict-Transport-Security",
+                        value: "max-age=63072000; includeSubDomains",
+                    },
+                    {
+                        key: "Content-Security-Policy",
+                        value: [
+                            "default-src 'self'",
+                            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com",
+                            "style-src 'self' 'unsafe-inline'",
+                            "img-src 'self' data: blob: https://i.ytimg.com https://yt3.ggpht.com",
+                            "font-src 'self' data:",
+                            "connect-src 'self' https:",
+                            "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
+                            "object-src 'none'",
+                            "base-uri 'self'",
+                            "frame-ancestors 'none'",
+                        ].join("; "),
+                    },
+                    {
                         key: "X-Content-Type-Options",
                         value: "nosniff",
                     },
@@ -43,6 +62,25 @@ const nextConfig: NextConfig = {
             {
                 source: "/api/(.*)",
                 headers: [
+                    {
+                        key: "Strict-Transport-Security",
+                        value: "max-age=63072000; includeSubDomains",
+                    },
+                    {
+                        key: "Content-Security-Policy",
+                        value: [
+                            "default-src 'self'",
+                            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com",
+                            "style-src 'self' 'unsafe-inline'",
+                            "img-src 'self' data: blob: https://i.ytimg.com https://yt3.ggpht.com",
+                            "font-src 'self' data:",
+                            "connect-src 'self' https:",
+                            "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
+                            "object-src 'none'",
+                            "base-uri 'self'",
+                            "frame-ancestors 'none'",
+                        ].join("; "),
+                    },
                     {
                         key: "X-Content-Type-Options",
                         value: "nosniff",

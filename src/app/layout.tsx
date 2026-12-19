@@ -47,6 +47,8 @@ export const metadata: Metadata = {
         images: [
             {
                 url: "/preview.png",
+                width: 1200,
+                height: 630,
                 alt: "Playlist Predator",
             },
         ],
@@ -97,8 +99,20 @@ export default function RootLayout({
         applicationCategory: "MultimediaApplication",
         operatingSystem: "Web",
         url: siteUrl,
+        screenshot: `${siteUrl}/preview.png`,
         description:
             "Analyze, organize, and track progress across YouTube playlists and videos.",
+        author: {
+            "@type": "Person",
+            name: "Raunak Manna",
+            url: "https://github.com/RaunakDiesFromCode",
+        },
+        featureList: [
+            "YouTube playlist duration and watch-time analysis",
+            "Playback speed time calculator (1x to 2x)",
+            "Video and chapter progress tracking",
+            "Side-by-side YouTube playlist comparison",
+        ],
         offers: {
             "@type": "Offer",
             price: "0",

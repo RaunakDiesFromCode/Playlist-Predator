@@ -5,21 +5,40 @@ const siteUrl = (
 ).replace(/\/$/, "");
 
 export default function robots(): MetadataRoute.Robots {
+    const disallowedPaths = [
+        "/api/",
+        "/admin/",
+        "/auth/",
+        "/join/",
+        "/login",
+        "/register",
+        "/forgot-password",
+        "/reset-password",
+    ];
+
     return {
         rules: [
             {
                 userAgent: "*",
                 allow: "/",
-                disallow: [
-                    "/api/",
-                    "/admin/",
-                    "/auth/",
-                    "/join/",
-                    "/login",
-                    "/register",
-                    "/forgot-password",
-                    "/reset-password",
+                disallow: disallowedPaths,
+            },
+            {
+                userAgent: [
+                    "GPTBot",
+                    "ChatGPT-User",
+                    "ClaudeBot",
+                    "anthropic-ai",
+                    "PerplexityBot",
+                    "Google-Extended",
+                    "Applebot-Extended",
+                    "Bytespider",
+                    "CCBot",
+                    "FacebookBot",
+                    "Amazonbot",
                 ],
+                allow: "/",
+                disallow: disallowedPaths,
             },
         ],
         sitemap: `${siteUrl}/sitemap.xml`,

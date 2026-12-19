@@ -1,0 +1,17 @@
+# Playlist Predator
+
+> Analyze, organize, and track progress across YouTube playlists and videos. Compare up to 4 YouTube playlists side by side with total duration, playback-speed calculations, and chapter-level progress tracking.
+
+Playlist Predator is a free web application that helps learners, students, and self-paced viewers turn long YouTube playlists into structured study plans.
+
+## Core Pages
+
+- [Home — Playlist & Video Analyzer](https://predator.raunakm.xyz/): Paste any YouTube playlist URL, video URL, or ID to inspect total duration, video breakdown, and track watched progress.
+- [Compare Playlists](https://predator.raunakm.xyz/compare): Compare 2 to 4 YouTube playlists side by side by total length, video count, average video duration, and playback-speed watch time.
+
+## Key Capabilities
+
+- **Duration & Watch-Time Analysis**: Calculates total playlist runtime and estimated completion time at 1x, 1.25x, 1.5x, 1.75x, and 2x playback speeds.
+- **Progress Tracking**: Mark individual videos or video chapters as watched or skipped, and resume where you left off.
+- **Playlist Comparison**: Evaluate multiple courses or tutorials side by side before committing to one.
+- **Supported Inputs**: Standard YouTube playlist URLs (`youtube.com/playlist?list=...`), video URLs (`youtube.com/watch?v=...`, `youtu.be/...`), and raw playlist or video IDs.

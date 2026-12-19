@@ -89,13 +89,12 @@ const Navbar = ({ toggleSidebar, user, loading }: NavbarProps) => {
                         href="/"
                         className="flex items-center gap-2 font-semibold tracking-tight text-sm sm:text-base md:text-lg truncate"
                     >
-                        {/* Image is decorative — link text already labels it */}
                         <Image
                             src="/apple-touch-icon.png"
-                            alt=""
-                            aria-hidden="true"
+                            alt="Playlist Predator"
                             width={32}
                             height={32}
+                            priority
                             className="h-7 w-7 md:h-8 md:w-8 shrink-0 shape-squircle-md"
                         />
                         <span className="truncate">Playlist Predator</span>
